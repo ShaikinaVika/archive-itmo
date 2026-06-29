@@ -1,0 +1,57 @@
+{
+	"server_template":
+	{
+		"name": "Example Server",
+		"cpu": "4 cores",
+		"memory": "8 GB"
+	},
+	"server1":
+	{
+		"name": "Example Server",
+		"cpu": "4 cores",
+		"memory": "8 GB",
+		"ip": "192.168.1.101"
+	},
+	"server2":
+	{
+		"name": "Example Server",
+		"cpu": "4 cores",
+		"memory": "8 GB",
+		"ip": "192.168.1.102"
+	}
+}
+. 2426",
+    "teacher": "Рванова Алла"},{
+    "title": "Линейная алгебра",
+    "class_format": "Очный",
+    "type": "Практика",
+    "campus": "Кронверкский пр., д.49, лит.А",
+    "time": {
+        "start": "11:40",
+        "end": "13:10"},
+    "auditory": "ауд. 2202",
+    "teacher": "Ким Станислав Евгеньевич"},{
+    "title": "Английский язык В2",
+    "class_format": "Очный",
+    "type": "Практика",
+    "campus": "ул.Ломоносова, д.9, лит. М",
+    "time": {
+        "start": "15:20",
+        "end": "16:50"},
+    "auditory": "ауд. 3321",
+    "teacher": "Шидловская Диана Юрьевна"},{
+    "title": "Английский язык В2",
+    "class_format": "Очный",
+    "type": "Практика",
+    "campus": "ул.Ломоносова, д.9, лит. М",
+    "time": {
+        "start": "17:00",
+        "end": "18:30"},
+    "auditory": "ауд. 3321",
+    "teacher": "Шидловская Диана Юрьевна"}]}
+
+      "auditory": "ауд. 3321",
+      "teacher": "Шидловская Диана Юрьевна"
+    }
+  ]
+}

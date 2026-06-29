@@ -1,0 +1,1326 @@
+\documentclass{article}
+ 
+\usepackage{mathtools}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage[russian]{babel}
+\usepackage{titling}
+\usepackage{adjustbox}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{tikz-inet}
+\usepackage{graphicx}
+\usetikzlibrary{matrix,shapes}
+\usetikzlibrary {arrows.meta,graphs,graphdrawing}
+\usetikzlibrary {circuits.logic.IEC}
+\usetikzlibrary{positioning}
+\usepackage{amssymb}
+\usepackage{longtable}
+\usepackage{karnaugh-map}
+\usepackage{breqn}
+\usepackage[pdf]{graphviz}
+\usepackage[a4paper,left=2cm,right=2cm,top=2cm,bottom=1cm,footskip=.5cm]{geometry}
+\usepackage{dot2texi}
+\usepackage{tikz}
+
+\usepackage{fontspec}
+\setmainfont{CMU Serif}
+\setsansfont{CMU Sans Serif}
+\setmonofont{CMU Typewriter Text}
+
+\newcommand{\tikzmark}[2]{\tikz[overlay,remember picture,baseline] 
+\node [anchor=base] (#1) {$#2$};}
+
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=0pt] (char) {#1};}}
+
+\newcommand*{\carry}[1][1]{\overset{#1}}
+\newcolumntype{B}[1]{r*{#1}{@{\,}r}}
+
+\usepackage{enumitem}
+\makeatletter
+\AddEnumerateCounter{\asbuk}{\russian@alph}{щ}
+\makeatother
+
+\setlength{\parindent}{0cm}
+\setlength{\parskip}{1em}
+\setlength{\fboxsep}{1pt}
+
+\newcommand{\DrawVLine}[3][]{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \draw[shorten <=0.3ex, #1] (#2.north) -- (#3.south);
+  \end{tikzpicture}
+}
+
+\begin{document}
+
+\begin{center}
+    УНИВЕРСИТЕТ ИТМО \\
+    Факультет программной инженерии и компьютерной техники \\
+    Дисциплина «Дискретная математика»
+    
+    \vspace{5cm}
+
+    \large
+    \textbf{Курсовая работа} \\
+    Часть 1 \\
+    Вариант 115
+\end{center}
+
+\vspace{2cm}
+
+\hfill\begin{minipage}{0.35\linewidth}
+Выполнил: \\
+Шайкина Виктория Евгеньевна \\
+P3116 \\
+
+Преподаватель: \\
+Поляков Владимир Иванович
+\end{minipage}
+
+\vfill
+
+\begin{center}
+    Санкт-Петербург, 2024 г.
+\end{center}
+
+\thispagestyle{empty}
+\newpage
+
+Функция $f(x_1, x_2, x_3, x_4, x_5)$ принимает значение 1 при $1 < |x_3 x_1 - x_2 x_4 x_5| \le 4$ и неопределенное значение при $|x_3 x_1 - x_2 x_4 x_5| = 7$.
+
+\section*{Таблица истинности}
+\begin{center}\begin{tabular}{|c|ccccc|c*{5}{|c}|}
+    \hline
+    № & $x_1$ & $x_2$ & $x_3$ & $x_4$ & $x_5$  & $ x_3  x_1 $ & $ x_2  x_4  x_5 $ & $ x_3  x_1 $ & $ x_2  x_4  x_5 $& $f$ \\ \hline
+    0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ \hline
+    1 & 0 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 1 & 0 \\ \hline
+    2 & 0 & 0 & 0 & 1 & 0 & 0 & 2 & 0 & 2 & 1 \\ \hline
+    3 & 0 & 0 & 0 & 1 & 1 & 0 & 3 & 0 & 3 & 1 \\ \hline
+    4 & 0 & 0 & 1 & 0 & 0 & 2 & 0 & 2 & 0 & 1 \\ \hline
+    5 & 0 & 0 & 1 & 0 & 1 & 2 & 1 & 2 & 1 & 0 \\ \hline
+    6 & 0 & 0 & 1 & 1 & 0 & 2 & 2 & 2 & 2 & 0 \\ \hline
+    7 & 0 & 0 & 1 & 1 & 1 & 2 & 3 & 2 & 3 & 0 \\ \hline
+    8 & 0 & 1 & 0 & 0 & 0 & 0 & 4 & 0 & 4 & 1 \\ \hline
+    9 & 0 & 1 & 0 & 0 & 1 & 0 & 5 & 0 & 5 & 0 \\ \hline
+    10 & 0 & 1 & 0 & 1 & 0 & 0 & 6 & 0 & 6 & 0 \\ \hline
+    11 & 0 & 1 & 0 & 1 & 1 & 0 & 7 & 0 & 7 & d \\ \hline
+    12 & 0 & 1 & 1 & 0 & 0 & 2 & 4 & 2 & 4 & 1 \\ \hline
+    13 & 0 & 1 & 1 & 0 & 1 & 2 & 5 & 2 & 5 & 1 \\ \hline
+    14 & 0 & 1 & 1 & 1 & 0 & 2 & 6 & 2 & 6 & 1 \\ \hline
+    15 & 0 & 1 & 1 & 1 & 1 & 2 & 7 & 2 & 7 & 0 \\ \hline
+    16 & 1 & 0 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 0 \\ \hline
+    17 & 1 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 0 \\ \hline
+    18 & 1 & 0 & 0 & 1 & 0 & 1 & 2 & 1 & 2 & 0 \\ \hline
+    19 & 1 & 0 & 0 & 1 & 1 & 1 & 3 & 1 & 3 & 1 \\ \hline
+    20 & 1 & 0 & 1 & 0 & 0 & 3 & 0 & 3 & 0 & 1 \\ \hline
+    21 & 1 & 0 & 1 & 0 & 1 & 3 & 1 & 3 & 1 & 1 \\ \hline
+    22 & 1 & 0 & 1 & 1 & 0 & 3 & 2 & 3 & 2 & 0 \\ \hline
+    23 & 1 & 0 & 1 & 1 & 1 & 3 & 3 & 3 & 3 & 0 \\ \hline
+    24 & 1 & 1 & 0 & 0 & 0 & 1 & 4 & 1 & 4 & 1 \\ \hline
+    25 & 1 & 1 & 0 & 0 & 1 & 1 & 5 & 1 & 5 & 1 \\ \hline
+    26 & 1 & 1 & 0 & 1 & 0 & 1 & 6 & 1 & 6 & 0 \\ \hline
+    27 & 1 & 1 & 0 & 1 & 1 & 1 & 7 & 1 & 7 & 0 \\ \hline
+    28 & 1 & 1 & 1 & 0 & 0 & 3 & 4 & 3 & 4 & 0 \\ \hline
+    29 & 1 & 1 & 1 & 0 & 1 & 3 & 5 & 3 & 5 & 1 \\ \hline
+    30 & 1 & 1 & 1 & 1 & 0 & 3 & 6 & 3 & 6 & 1 \\ \hline
+    31 & 1 & 1 & 1 & 1 & 1 & 3 & 7 & 3 & 7 & 1 \\ \hline
+\end{tabular}\end{center}
+\section*{Аналитический вид}
+\subsection*{Каноническая ДНФ:}
+\begin{align*}
+f =\: &\overline{x_{1}} \, \overline{x_{2}} \, \overline{x_{3}} \, x_{4} \, \overline{x_{5}}\lor \overline{x_{1}} \, \overline{x_{2}} \, \overline{x_{3}} \, x_{4} \, x_{5}\lor \overline{x_{1}} \, \overline{x_{2}} \, x_{3} \, \overline{x_{4}} \, \overline{x_{5}}\lor \overline{x_{1}} \, x_{2} \, \overline{x_{3}} \, \overline{x_{4}} \, \overline{x_{5}}\lor \overline{x_{1}} \, x_{2} \, x_{3} \, \overline{x_{4}} \, \overline{x_{5}}\lor \overline{x_{1}} \, x_{2} \, x_{3} \, \overline{x_{4}} \, x_{5}\lor \\ \lor\: &\overline{x_{1}} \, x_{2} \, x_{3} \, x_{4} \, \overline{x_{5}}\lor x_{1} \, \overline{x_{2}} \, \overline{x_{3}} \, x_{4} \, x_{5}\lor x_{1} \, \overline{x_{2}} \, x_{3} \, \overline{x_{4}} \, \overline{x_{5}}\lor x_{1} \, \overline{x_{2}} \, x_{3} \, \overline{x_{4}} \, x_{5}\lor x_{1} \, x_{2} \, \overline{x_{3}} \, \overline{x_{4}} \, \overline{x_{5}}\lor x_{1} \, x_{2} \, \overline{x_{3}} \, \overline{x_{4}} \, x_{5}\lor \\ \lor\: &x_{1} \, x_{2} \, x_{3} \, \overline{x_{4}} \, x_{5}\lor x_{1} \, x_{2} \, x_{3} \, x_{4} \, \overline{x_{5}}\lor x_{1} \, x_{2} \, x_{3} \, x_{4} \, x_{5}\end{align*}
+\subsection*{Каноническая КНФ:}
+\begin{align*}
+f =\: &\left(x_{1} \lor x_{2} \lor x_{3} \lor x_{4} \lor x_{5}\right)\left(x_{1} \lor x_{2} \lor x_{3} \lor x_{4} \lor \overline{x_{5}}\right)\left(x_{1} \lor x_{2} \lor \overline{x_{3}} \lor x_{4} \lor \overline{x_{5}}\right)\left(x_{1} \lor x_{2} \lor \overline{x_{3}} \lor \overline{x_{4}} \lor x_{5}\right)\\&\left(x_{1} \lor x_{2} \lor \overline{x_{3}} \lor \overline{x_{4}} \lor \overline{x_{5}}\right)\left(x_{1} \lor \overline{x_{2}} \lor x_{3} \lor x_{4} \lor \overline{x_{5}}\right)\left(x_{1} \lor \overline{x_{2}} \lor x_{3} \lor \overline{x_{4}} \lor x_{5}\right)\left(x_{1} \lor \overline{x_{2}} \lor \overline{x_{3}} \lor \overline{x_{4}} \lor \overline{x_{5}}\right)\\&\left(\overline{x_{1}} \lor x_{2} \lor x_{3} \lor x_{4} \lor x_{5}\right)\left(\overline{x_{1}} \lor x_{2} \lor x_{3} \lor x_{4} \lor \overline{x_{5}}\right)\left(\overline{x_{1}} \lor x_{2} \lor x_{3} \lor \overline{x_{4}} \lor x_{5}\right)\left(\overline{x_{1}} \lor x_{2} \lor \overline{x_{3}} \lor \overline{x_{4}} \lor x_{5}\right)\\&\left(\overline{x_{1}} \lor x_{2} \lor \overline{x_{3}} \lor \overline{x_{4}} \lor \overline{x_{5}}\right)\left(\overline{x_{1}} \lor \overline{x_{2}} \lor x_{3} \lor \overline{x_{4}} \lor x_{5}\right)\left(\overline{x_{1}} \lor \overline{x_{2}} \lor x_{3} \lor \overline{x_{4}} \lor \overline{x_{5}}\right)\left(\overline{x_{1}} \lor \overline{x_{2}} \lor \overline{x_{3}} \lor x_{4} \lor x_{5}\right)\end{align*}
+\section*{Минимизация булевой функции методом Квайна--Мак-Класки}
+\subsection*{Кубы различной размерности и простые импликанты}
+\begin{center}
+\begin{tabular}[t]{|lcc|}
+\hline \multicolumn{3}{|c|}{$K^0(f)$}\\ \hline
+$m_{2}$ & 00010& \checkmark \\$m_{4}$ & 00100& \checkmark \\$m_{8}$ & 01000& \checkmark \\\hline
+$m_{3}$ & 00011& \checkmark \\$m_{12}$ & 01100& \checkmark \\$m_{20}$ & 10100& \checkmark \\$m_{24}$ & 11000& \checkmark \\\hline
+$m_{13}$ & 01101& \checkmark \\$m_{14}$ & 01110& \checkmark \\$m_{19}$ & 10011& \checkmark \\$m_{21}$ & 10101& \checkmark \\$m_{25}$ & 11001& \checkmark \\$m_{11}$ & 01011& \checkmark \\\hline
+$m_{29}$ & 11101& \checkmark \\$m_{30}$ & 11110& \checkmark \\\hline
+$m_{31}$ & 11111& \checkmark \\\hline
+\end{tabular}
+\begin{tabular}[t]{|lcc|}
+\hline \multicolumn{3}{|c|}{$K^1(f)$}\\ \hline
+$m_{2}\mbox{-}m_{3}$ & 0001X& \\$m_{8}\mbox{-}m_{12}$ & 01X00& \\$m_{4}\mbox{-}m_{12}$ & 0X100& \\$m_{4}\mbox{-}m_{20}$ & X0100& \\$m_{8}\mbox{-}m_{24}$ & X1000& \\\hline
+$m_{12}\mbox{-}m_{13}$ & 0110X& \\$m_{12}\mbox{-}m_{14}$ & 011X0& \\$m_{3}\mbox{-}m_{11}$ & 0X011& \\$m_{20}\mbox{-}m_{21}$ & 1010X& \\$m_{24}\mbox{-}m_{25}$ & 1100X& \\$m_{3}\mbox{-}m_{19}$ & X0011& \\\hline
+$m_{25}\mbox{-}m_{29}$ & 11X01& \\$m_{21}\mbox{-}m_{29}$ & 1X101& \\$m_{13}\mbox{-}m_{29}$ & X1101& \\$m_{14}\mbox{-}m_{30}$ & X1110& \\\hline
+$m_{30}\mbox{-}m_{31}$ & 1111X& \\$m_{29}\mbox{-}m_{31}$ & 111X1& \\\hline
+\end{tabular}
+\begin{tabular}[t]{|c|}
+\hline $Z(f)$ \\ \hline
+0001X\\
+01X00\\
+0X100\\
+X0100\\
+X1000\\
+0110X\\
+011X0\\
+0X011\\
+1010X\\
+1100X\\
+X0011\\
+11X01\\
+1X101\\
+X1101\\
+X1110\\
+1111X\\
+111X1\\
+\hline \end{tabular}
+\end{center}
+\subsection*{Таблица импликант}
+Вычеркнем строки, соответствующие существенным импликантам (это те, которые покрывают вершины, не покрытые другими импликантами), а также столбцы, соответствующие вершинам, покрываемым существенными импликантами. Затем вычеркнем импликанты, не покрывающие ни одной вершины.
+\begin{flushleft}\begin{tabular}{|c|c|r*{15}{|c}|}
+    \hline \multicolumn{2}{|c|}{\multirow{7}{*}{Простые импликанты}} & \multicolumn{15}{c|}{0-кубы} \\ \cline{3-17}
+    \multicolumn{2}{|c|}{} & \makecell{\tikzmark{start_0}{0}} & \makecell{\tikzmark{start_1}{0}} & \makecell{\tikzmark{start_2}{0}} & \makecell{\tikzmark{start_3}{0}} & \makecell{\tikzmark{start_4}{0}} & \makecell{\tikzmark{start_5}{0}} & \makecell{\tikzmark{start_6}{0}} & \makecell{\tikzmark{start_7}{1}} & \makecell{\tikzmark{start_8}{1}} & \makecell{\tikzmark{start_9}{1}} & \makecell{\tikzmark{start_10}{1}} & \makecell{\tikzmark{start_11}{1}} & \makecell{\tikzmark{start_12}{1}} & \makecell{\tikzmark{start_13}{1}} & \makecell{\tikzmark{start_14}{1}}\\
+    \multicolumn{2}{|c|}{} & \makecell{0} & \makecell{0} & \makecell{0} & \makecell{1} & \makecell{1} & \makecell{1} & \makecell{1} & \makecell{0} & \makecell{0} & \makecell{0} & \makecell{1} & \makecell{1} & \makecell{1} & \makecell{1} & \makecell{1}\\
+    \multicolumn{2}{|c|}{} & \makecell{0} & \makecell{0} & \makecell{1} & \makecell{0} & \makecell{1} & \makecell{1} & \makecell{1} & \makecell{0} & \makecell{1} & \makecell{1} & \makecell{0} & \makecell{0} & \makecell{1} & \makecell{1} & \makecell{1}\\
+    \multicolumn{2}{|c|}{} & \makecell{1} & \makecell{1} & \makecell{0} & \makecell{0} & \makecell{0} & \makecell{0} & \makecell{1} & \makecell{1} & \makecell{0} & \makecell{0} & \makecell{0} & \makecell{0} & \makecell{0} & \makecell{1} & \makecell{1}\\
+    \multicolumn{2}{|c|}{} & \makecell{0} & \makecell{1} & \makecell{0} & \makecell{0} & \makecell{0} & \makecell{1} & \makecell{0} & \makecell{1} & \makecell{0} & \makecell{1} & \makecell{0} & \makecell{1} & \makecell{1} & \makecell{0} & \makecell{1}\\
+    \cline{3-17}
+    \multicolumn{2}{|c|}{} & \makecell{2} & \makecell{3} & \makecell{4} & \makecell{8} & \makecell{12} & \makecell{13} & \makecell{14} & \makecell{19} & \makecell{20} & \makecell{21} & \makecell{24} & \makecell{25} & \makecell{29} & \makecell{30} & \makecell{31}\\ \hline
+    & 0001X&\makecell{X}&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }\\ [-1.6ex] \hline\noalign{\vspace{\dimexpr 1.6ex-\doublerulesep}} \hline
+    A & 01X00&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }\\ \hline
+    B & 0X100&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }\\ \hline
+    C & X0100&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }\\ \hline
+    D & X1000&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }\\ \hline
+    E & 0110X&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }\\ \hline
+    F & 011X0&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }\\ \hline
+    & 0X011&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }\\ [-1.6ex] \hline\noalign{\vspace{\dimexpr 1.6ex-\doublerulesep}} \hline
+    G & 1010X&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }\\ \hline
+    H & 1100X&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }\\ \hline
+    & X0011&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }\\ [-1.6ex] \hline\noalign{\vspace{\dimexpr 1.6ex-\doublerulesep}} \hline
+    I & 11X01&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{X}&\makecell{ }&\makecell{ }\\ \hline
+    J & 1X101&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }\\ \hline
+    K & X1101&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }\\ \hline
+    L & X1110&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }\\ \hline
+    M & 1111X&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{X}\\ \hline
+    N & 111X1&\makecell{\tikzmark{end_0}{ }}&\makecell{\tikzmark{end_1}{ }}&\makecell{\tikzmark{end_2}{ }}&\makecell{\tikzmark{end_3}{ }}&\makecell{\tikzmark{end_4}{ }}&\makecell{\tikzmark{end_5}{ }}&\makecell{\tikzmark{end_6}{ }}&\makecell{\tikzmark{end_7}{ }}&\makecell{\tikzmark{end_8}{ }}&\makecell{\tikzmark{end_9}{ }}&\makecell{\tikzmark{end_10}{ }}&\makecell{\tikzmark{end_11}{ }}&\makecell{\tikzmark{end_12}{X}}&\makecell{\tikzmark{end_13}{ }}&\makecell{\tikzmark{end_14}{X}}\\ \hline
+\end{tabular}\end{flushleft}
+\DrawVLine[black]{start_0}{end_0}
+\DrawVLine[black]{start_1}{end_1}
+\DrawVLine[black]{start_7}{end_7}
+
+Ядро покрытия:
+\[T = \begin{Bmatrix}0001X\\X0011\end{Bmatrix}\]
+
+Получим следующую упрощенную импликантную таблицу:
+\begin{flushleft}\begin{tabular}{|c|c|r*{12}{|c}|}
+    \hline \multicolumn{2}{|c|}{\multirow{7}{*}{Простые импликанты}} & \multicolumn{12}{c|}{0-кубы} \\ \cline{3-14}
+    \multicolumn{2}{|c|}{} & \makecell{\tikzmark{start_100}{0}} & \makecell{\tikzmark{start_101}{0}} & \makecell{\tikzmark{start_102}{0}} & \makecell{\tikzmark{start_103}{0}} & \makecell{\tikzmark{start_104}{0}} & \makecell{\tikzmark{start_105}{1}} & \makecell{\tikzmark{start_106}{1}} & \makecell{\tikzmark{start_107}{1}} & \makecell{\tikzmark{start_108}{1}} & \makecell{\tikzmark{start_109}{1}} & \makecell{\tikzmark{start_110}{1}} & \makecell{\tikzmark{start_111}{1}}\\
+    \multicolumn{2}{|c|}{} & \makecell{0} & \makecell{1} & \makecell{1} & \makecell{1} & \makecell{1} & \makecell{0} & \makecell{0} & \makecell{1} & \makecell{1} & \makecell{1} & \makecell{1} & \makecell{1}\\
+    \multicolumn{2}{|c|}{} & \makecell{1} & \makecell{0} & \makecell{1} & \makecell{1} & \makecell{1} & \makecell{1} & \makecell{1} & \makecell{0} & \makecell{0} & \makecell{1} & \makecell{1} & \makecell{1}\\
+    \multicolumn{2}{|c|}{} & \makecell{0} & \makecell{0} & \makecell{0} & \makecell{0} & \makecell{1} & \makecell{0} & \makecell{0} & \makecell{0} & \makecell{0} & \makecell{0} & \makecell{1} & \makecell{1}\\
+    \multicolumn{2}{|c|}{} & \makecell{0} & \makecell{0} & \makecell{0} & \makecell{1} & \makecell{0} & \makecell{0} & \makecell{1} & \makecell{0} & \makecell{1} & \makecell{1} & \makecell{0} & \makecell{1}\\
+    \cline{3-14}
+    \multicolumn{2}{|c|}{} & \makecell{4} & \makecell{8} & \makecell{12} & \makecell{13} & \makecell{14} & \makecell{20} & \makecell{21} & \makecell{24} & \makecell{25} & \makecell{29} & \makecell{30} & \makecell{31}\\ \hline
+    A & 01X00&\makecell{ }&\makecell{X}&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }\\ \hline
+    B & 0X100&\makecell{X}&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }\\ \hline
+    C & X0100&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }\\ \hline
+    D & X1000&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }\\ \hline
+    E & 0110X&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }\\ \hline
+    F & 011X0&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }\\ \hline
+    G & 1010X&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }\\ \hline
+    H & 1100X&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }\\ \hline
+    I & 11X01&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{X}&\makecell{ }&\makecell{ }\\ \hline
+    J & 1X101&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }\\ \hline
+    K & X1101&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }\\ \hline
+    L & X1110&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{ }\\ \hline
+    M & 1111X&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{ }&\makecell{X}&\makecell{X}\\ \hline
+    N & 111X1&\makecell{\tikzmark{end_100}{ }}&\makecell{\tikzmark{end_101}{ }}&\makecell{\tikzmark{end_102}{ }}&\makecell{\tikzmark{end_103}{ }}&\makecell{\tikzmark{end_104}{ }}&\makecell{\tikzmark{end_105}{ }}&\makecell{\tikzmark{end_106}{ }}&\makecell{\tikzmark{end_107}{ }}&\makecell{\tikzmark{end_108}{ }}&\makecell{\tikzmark{end_109}{X}}&\makecell{\tikzmark{end_110}{ }}&\makecell{\tikzmark{end_111}{X}}\\ \hline
+\end{tabular}\end{flushleft}
+
+Метод Петрика:
+
+
+Запишем булево выражение, определяющее условие покрытия всех вершин:
+
+$Y = \left(B \lor C\right) \, \left(A \lor D\right) \, \left(A \lor B \lor E \lor F\right) \, \left(E \lor K\right) \, \left(F \lor L\right) \, \left(C \lor G\right) \, \left(G \lor J\right) \, \left(D \lor H\right) \, \left(H \lor I\right) \\ \left(I \lor J \lor K \lor N\right) \, \left(L \lor M\right) \, \left(M \lor N\right)$
+
+Приведем выражение в ДНФ:
+
+$Y = A \, B \, E \, G \, H \, L \, N \lor A \, B \, F \, G \, H \, K \, M \lor A \, B \, G \, H \, K \, L \, M \lor A \, B \, G \, H \, K \, L \, N \lor A \, C \, E \, F \, H \, J \, M \lor A \, C \, E \, G \, H \, L \, N \lor A \, C \, E \, H \, J \, L \, M \lor A \, C \, E \, H \, J \, L \, N \lor A \, C \, F \, G \, H \, K \, M \lor A \, C \, F \, H \, J \, K \, M \lor A \, C \, G \, H \, K \, L \, M \lor A \, C \, G \, H \, K \, L \, N \lor A \, C \, H \, J \, K \, L \, M \lor A \, C \, H \, J \, K \, L \, N \lor B \, D \, E \, F \, G \, I \, M \lor B \, D \, E \, G \, H \, L \, N \lor B \, D \, E \, G \, I \, L \, M \lor B \, D \, E \, G \, I \, L \, N \lor B \, D \, F \, G \, H \, K \, M \lor B \, D \, F \, G \, I \, K \, M \lor B \, D \, G \, H \, K \, L \, M \lor B \, D \, G \, H \, K \, L \, N \lor B \, D \, G \, I \, K \, L \, M \lor B \, D \, G \, I \, K \, L \, N \lor C \, D \, E \, F \, G \, I \, M \lor C \, D \, E \, F \, H \, J \, M \lor C \, D \, E \, F \, I \, J \, M \lor C \, D \, E \, G \, H \, L \, N \lor C \, D \, E \, G \, I \, L \, M \lor C \, D \, E \, G \, I \, L \, N \lor C \, D \, E \, H \, J \, L \, M \lor C \, D \, E \, H \, J \, L \, N \lor C \, D \, E \, I \, J \, L \, M \lor C \, D \, E \, I \, J \, L \, N \lor C \, D \, F \, G \, H \, K \, M \lor C \, D \, F \, G \, I \, K \, M \lor C \, D \, F \, H \, J \, K \, M \lor C \, D \, F \, I \, J \, K \, M \lor A \, B \, E \, F \, G \, H \, I \, M \lor A \, B \, E \, F \, G \, H \, J \, M \lor A \, B \, E \, F \, G \, H \, M \, N \lor A \, B \, E \, G \, H \, I \, L \, M \lor A \, B \, E \, G \, H \, J \, L \, M \lor A \, C \, D \, G \, I \, K \, L \, M \lor A \, C \, D \, G \, I \, K \, L \, N \lor A \, C \, D \, I \, J \, K \, L \, M \lor A \, C \, D \, I \, J \, K \, L \, N \lor A \, C \, E \, F \, G \, H \, I \, M \lor A \, C \, E \, F \, G \, H \, M \, N \lor A \, C \, E \, G \, H \, I \, L \, M \lor B \, C \, D \, H \, J \, K \, L \, M \lor B \, C \, D \, H \, J \, K \, L \, N \lor B \, C \, D \, I \, J \, K \, L \, M \lor B \, C \, D \, I \, J \, K \, L \, N \lor B \, D \, E \, F \, G \, H \, J \, M \lor B \, D \, E \, F \, G \, H \, M \, N \lor B \, D \, E \, G \, H \, J \, L \, M \lor C \, D \, E \, F \, G \, H \, M \, N \lor C \, D \, E \, G \, H \, K \, L \, M \lor C \, D \, F \, G \, H \, K \, L \, N \lor C \, D \, F \, G \, I \, K \, L \, N \lor C \, D \, F \, H \, J \, K \, L \, N \lor C \, D \, F \, I \, J \, K \, L \, N$
+
+Возможны следующие покрытия:
+\begin{center}\begin{longtable}{cccc}
+$\begin{array}{c}
+C_{1} = \begin{Bmatrix} T\\ A\\ B\\ E\\ G\\ H\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ 0X100\\ 0110X\\ 1010X\\ 1100X\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{1} = 36 \\
+S^b_{1} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{2} = \begin{Bmatrix} T\\ A\\ B\\ F\\ G\\ H\\ K\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ 0X100\\ 011X0\\ 1010X\\ 1100X\\ X1101\\ 1111X\end{Bmatrix} \\ \\
+S^a_{2} = 36 \\
+S^b_{2} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{3} = \begin{Bmatrix} T\\ A\\ B\\ G\\ H\\ K\\ L\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ 0X100\\ 1010X\\ 1100X\\ X1101\\ X1110\\ 1111X\end{Bmatrix} \\ \\
+S^a_{3} = 36 \\
+S^b_{3} = 45 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{4} = \begin{Bmatrix} T\\ A\\ B\\ G\\ H\\ K\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ 0X100\\ 1010X\\ 1100X\\ X1101\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{4} = 36 \\
+S^b_{4} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{5} = \begin{Bmatrix} T\\ A\\ C\\ E\\ F\\ H\\ J\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ X0100\\ 0110X\\ 011X0\\ 1100X\\ 1X101\\ 1111X\end{Bmatrix} \\ \\
+S^a_{5} = 36 \\
+S^b_{5} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{6} = \begin{Bmatrix} T\\ A\\ C\\ E\\ G\\ H\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ X0100\\ 0110X\\ 1010X\\ 1100X\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{6} = 36 \\
+S^b_{6} = 45 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{7} = \begin{Bmatrix} T\\ A\\ C\\ E\\ H\\ J\\ L\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ X0100\\ 0110X\\ 1100X\\ 1X101\\ X1110\\ 1111X\end{Bmatrix} \\ \\
+S^a_{7} = 36 \\
+S^b_{7} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{8} = \begin{Bmatrix} T\\ A\\ C\\ E\\ H\\ J\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ X0100\\ 0110X\\ 1100X\\ 1X101\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{8} = 36 \\
+S^b_{8} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{9} = \begin{Bmatrix} T\\ A\\ C\\ F\\ G\\ H\\ K\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ X0100\\ 011X0\\ 1010X\\ 1100X\\ X1101\\ 1111X\end{Bmatrix} \\ \\
+S^a_{9} = 36 \\
+S^b_{9} = 45 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{10} = \begin{Bmatrix} T\\ A\\ C\\ F\\ H\\ J\\ K\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ X0100\\ 011X0\\ 1100X\\ 1X101\\ X1101\\ 1111X\end{Bmatrix} \\ \\
+S^a_{10} = 36 \\
+S^b_{10} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{11} = \begin{Bmatrix} T\\ A\\ C\\ G\\ H\\ K\\ L\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ X0100\\ 1010X\\ 1100X\\ X1101\\ X1110\\ 1111X\end{Bmatrix} \\ \\
+S^a_{11} = 36 \\
+S^b_{11} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{12} = \begin{Bmatrix} T\\ A\\ C\\ G\\ H\\ K\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ X0100\\ 1010X\\ 1100X\\ X1101\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{12} = 36 \\
+S^b_{12} = 45 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{13} = \begin{Bmatrix} T\\ A\\ C\\ H\\ J\\ K\\ L\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ X0100\\ 1100X\\ 1X101\\ X1101\\ X1110\\ 1111X\end{Bmatrix} \\ \\
+S^a_{13} = 36 \\
+S^b_{13} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{14} = \begin{Bmatrix} T\\ A\\ C\\ H\\ J\\ K\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ X0100\\ 1100X\\ 1X101\\ X1101\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{14} = 36 \\
+S^b_{14} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{15} = \begin{Bmatrix} T\\ B\\ D\\ E\\ F\\ G\\ I\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 0X100\\ X1000\\ 0110X\\ 011X0\\ 1010X\\ 11X01\\ 1111X\end{Bmatrix} \\ \\
+S^a_{15} = 36 \\
+S^b_{15} = 45 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{16} = \begin{Bmatrix} T\\ B\\ D\\ E\\ G\\ H\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 0X100\\ X1000\\ 0110X\\ 1010X\\ 1100X\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{16} = 36 \\
+S^b_{16} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{17} = \begin{Bmatrix} T\\ B\\ D\\ E\\ G\\ I\\ L\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 0X100\\ X1000\\ 0110X\\ 1010X\\ 11X01\\ X1110\\ 1111X\end{Bmatrix} \\ \\
+S^a_{17} = 36 \\
+S^b_{17} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{18} = \begin{Bmatrix} T\\ B\\ D\\ E\\ G\\ I\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 0X100\\ X1000\\ 0110X\\ 1010X\\ 11X01\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{18} = 36 \\
+S^b_{18} = 45 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{19} = \begin{Bmatrix} T\\ B\\ D\\ F\\ G\\ H\\ K\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 0X100\\ X1000\\ 011X0\\ 1010X\\ 1100X\\ X1101\\ 1111X\end{Bmatrix} \\ \\
+S^a_{19} = 36 \\
+S^b_{19} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{20} = \begin{Bmatrix} T\\ B\\ D\\ F\\ G\\ I\\ K\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 0X100\\ X1000\\ 011X0\\ 1010X\\ 11X01\\ X1101\\ 1111X\end{Bmatrix} \\ \\
+S^a_{20} = 36 \\
+S^b_{20} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{21} = \begin{Bmatrix} T\\ B\\ D\\ G\\ H\\ K\\ L\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 0X100\\ X1000\\ 1010X\\ 1100X\\ X1101\\ X1110\\ 1111X\end{Bmatrix} \\ \\
+S^a_{21} = 36 \\
+S^b_{21} = 45 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{22} = \begin{Bmatrix} T\\ B\\ D\\ G\\ H\\ K\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 0X100\\ X1000\\ 1010X\\ 1100X\\ X1101\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{22} = 36 \\
+S^b_{22} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{23} = \begin{Bmatrix} T\\ B\\ D\\ G\\ I\\ K\\ L\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 0X100\\ X1000\\ 1010X\\ 11X01\\ X1101\\ X1110\\ 1111X\end{Bmatrix} \\ \\
+S^a_{23} = 36 \\
+S^b_{23} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{24} = \begin{Bmatrix} T\\ B\\ D\\ G\\ I\\ K\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 0X100\\ X1000\\ 1010X\\ 11X01\\ X1101\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{24} = 36 \\
+S^b_{24} = 45 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{25} = \begin{Bmatrix} T\\ C\\ D\\ E\\ F\\ G\\ I\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 0110X\\ 011X0\\ 1010X\\ 11X01\\ 1111X\end{Bmatrix} \\ \\
+S^a_{25} = 36 \\
+S^b_{25} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{26} = \begin{Bmatrix} T\\ C\\ D\\ E\\ F\\ H\\ J\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 0110X\\ 011X0\\ 1100X\\ 1X101\\ 1111X\end{Bmatrix} \\ \\
+S^a_{26} = 36 \\
+S^b_{26} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{27} = \begin{Bmatrix} T\\ C\\ D\\ E\\ F\\ I\\ J\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 0110X\\ 011X0\\ 11X01\\ 1X101\\ 1111X\end{Bmatrix} \\ \\
+S^a_{27} = 36 \\
+S^b_{27} = 45 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{28} = \begin{Bmatrix} T\\ C\\ D\\ E\\ G\\ H\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 0110X\\ 1010X\\ 1100X\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{28} = 36 \\
+S^b_{28} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{29} = \begin{Bmatrix} T\\ C\\ D\\ E\\ G\\ I\\ L\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 0110X\\ 1010X\\ 11X01\\ X1110\\ 1111X\end{Bmatrix} \\ \\
+S^a_{29} = 36 \\
+S^b_{29} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{30} = \begin{Bmatrix} T\\ C\\ D\\ E\\ G\\ I\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 0110X\\ 1010X\\ 11X01\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{30} = 36 \\
+S^b_{30} = 45 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{31} = \begin{Bmatrix} T\\ C\\ D\\ E\\ H\\ J\\ L\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 0110X\\ 1100X\\ 1X101\\ X1110\\ 1111X\end{Bmatrix} \\ \\
+S^a_{31} = 36 \\
+S^b_{31} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{32} = \begin{Bmatrix} T\\ C\\ D\\ E\\ H\\ J\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 0110X\\ 1100X\\ 1X101\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{32} = 36 \\
+S^b_{32} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{33} = \begin{Bmatrix} T\\ C\\ D\\ E\\ I\\ J\\ L\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 0110X\\ 11X01\\ 1X101\\ X1110\\ 1111X\end{Bmatrix} \\ \\
+S^a_{33} = 36 \\
+S^b_{33} = 45 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{34} = \begin{Bmatrix} T\\ C\\ D\\ E\\ I\\ J\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 0110X\\ 11X01\\ 1X101\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{34} = 36 \\
+S^b_{34} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{35} = \begin{Bmatrix} T\\ C\\ D\\ F\\ G\\ H\\ K\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 011X0\\ 1010X\\ 1100X\\ X1101\\ 1111X\end{Bmatrix} \\ \\
+S^a_{35} = 36 \\
+S^b_{35} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{36} = \begin{Bmatrix} T\\ C\\ D\\ F\\ G\\ I\\ K\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 011X0\\ 1010X\\ 11X01\\ X1101\\ 1111X\end{Bmatrix} \\ \\
+S^a_{36} = 36 \\
+S^b_{36} = 45 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{37} = \begin{Bmatrix} T\\ C\\ D\\ F\\ H\\ J\\ K\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 011X0\\ 1100X\\ 1X101\\ X1101\\ 1111X\end{Bmatrix} \\ \\
+S^a_{37} = 36 \\
+S^b_{37} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{38} = \begin{Bmatrix} T\\ C\\ D\\ F\\ I\\ J\\ K\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 011X0\\ 11X01\\ 1X101\\ X1101\\ 1111X\end{Bmatrix} \\ \\
+S^a_{38} = 36 \\
+S^b_{38} = 45 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{39} = \begin{Bmatrix} T\\ A\\ B\\ E\\ F\\ G\\ H\\ I\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ 0X100\\ 0110X\\ 011X0\\ 1010X\\ 1100X\\ 11X01\\ 1111X\end{Bmatrix} \\ \\
+S^a_{39} = 40 \\
+S^b_{39} = 50 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{40} = \begin{Bmatrix} T\\ A\\ B\\ E\\ F\\ G\\ H\\ J\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ 0X100\\ 0110X\\ 011X0\\ 1010X\\ 1100X\\ 1X101\\ 1111X\end{Bmatrix} \\ \\
+S^a_{40} = 40 \\
+S^b_{40} = 50 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{41} = \begin{Bmatrix} T\\ A\\ B\\ E\\ F\\ G\\ H\\ M\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ 0X100\\ 0110X\\ 011X0\\ 1010X\\ 1100X\\ 1111X\\ 111X1\end{Bmatrix} \\ \\
+S^a_{41} = 40 \\
+S^b_{41} = 50 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{42} = \begin{Bmatrix} T\\ A\\ B\\ E\\ G\\ H\\ I\\ L\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ 0X100\\ 0110X\\ 1010X\\ 1100X\\ 11X01\\ X1110\\ 1111X\end{Bmatrix} \\ \\
+S^a_{42} = 40 \\
+S^b_{42} = 50 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{43} = \begin{Bmatrix} T\\ A\\ B\\ E\\ G\\ H\\ J\\ L\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ 0X100\\ 0110X\\ 1010X\\ 1100X\\ 1X101\\ X1110\\ 1111X\end{Bmatrix} \\ \\
+S^a_{43} = 40 \\
+S^b_{43} = 50 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{44} = \begin{Bmatrix} T\\ A\\ C\\ D\\ G\\ I\\ K\\ L\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ X0100\\ X1000\\ 1010X\\ 11X01\\ X1101\\ X1110\\ 1111X\end{Bmatrix} \\ \\
+S^a_{44} = 40 \\
+S^b_{44} = 50 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{45} = \begin{Bmatrix} T\\ A\\ C\\ D\\ G\\ I\\ K\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ X0100\\ X1000\\ 1010X\\ 11X01\\ X1101\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{45} = 40 \\
+S^b_{45} = 50 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{46} = \begin{Bmatrix} T\\ A\\ C\\ D\\ I\\ J\\ K\\ L\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ X0100\\ X1000\\ 11X01\\ 1X101\\ X1101\\ X1110\\ 1111X\end{Bmatrix} \\ \\
+S^a_{46} = 40 \\
+S^b_{46} = 50 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{47} = \begin{Bmatrix} T\\ A\\ C\\ D\\ I\\ J\\ K\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ X0100\\ X1000\\ 11X01\\ 1X101\\ X1101\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{47} = 40 \\
+S^b_{47} = 50 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{48} = \begin{Bmatrix} T\\ A\\ C\\ E\\ F\\ G\\ H\\ I\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ X0100\\ 0110X\\ 011X0\\ 1010X\\ 1100X\\ 11X01\\ 1111X\end{Bmatrix} \\ \\
+S^a_{48} = 40 \\
+S^b_{48} = 50 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{49} = \begin{Bmatrix} T\\ A\\ C\\ E\\ F\\ G\\ H\\ M\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ X0100\\ 0110X\\ 011X0\\ 1010X\\ 1100X\\ 1111X\\ 111X1\end{Bmatrix} \\ \\
+S^a_{49} = 40 \\
+S^b_{49} = 50 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{50} = \begin{Bmatrix} T\\ A\\ C\\ E\\ G\\ H\\ I\\ L\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 01X00\\ X0100\\ 0110X\\ 1010X\\ 1100X\\ 11X01\\ X1110\\ 1111X\end{Bmatrix} \\ \\
+S^a_{50} = 40 \\
+S^b_{50} = 50 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{51} = \begin{Bmatrix} T\\ B\\ C\\ D\\ H\\ J\\ K\\ L\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 0X100\\ X0100\\ X1000\\ 1100X\\ 1X101\\ X1101\\ X1110\\ 1111X\end{Bmatrix} \\ \\
+S^a_{51} = 40 \\
+S^b_{51} = 50 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{52} = \begin{Bmatrix} T\\ B\\ C\\ D\\ H\\ J\\ K\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 0X100\\ X0100\\ X1000\\ 1100X\\ 1X101\\ X1101\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{52} = 40 \\
+S^b_{52} = 50 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{53} = \begin{Bmatrix} T\\ B\\ C\\ D\\ I\\ J\\ K\\ L\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 0X100\\ X0100\\ X1000\\ 11X01\\ 1X101\\ X1101\\ X1110\\ 1111X\end{Bmatrix} \\ \\
+S^a_{53} = 40 \\
+S^b_{53} = 50 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{54} = \begin{Bmatrix} T\\ B\\ C\\ D\\ I\\ J\\ K\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 0X100\\ X0100\\ X1000\\ 11X01\\ 1X101\\ X1101\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{54} = 40 \\
+S^b_{54} = 50 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{55} = \begin{Bmatrix} T\\ B\\ D\\ E\\ F\\ G\\ H\\ J\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 0X100\\ X1000\\ 0110X\\ 011X0\\ 1010X\\ 1100X\\ 1X101\\ 1111X\end{Bmatrix} \\ \\
+S^a_{55} = 40 \\
+S^b_{55} = 50 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{56} = \begin{Bmatrix} T\\ B\\ D\\ E\\ F\\ G\\ H\\ M\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 0X100\\ X1000\\ 0110X\\ 011X0\\ 1010X\\ 1100X\\ 1111X\\ 111X1\end{Bmatrix} \\ \\
+S^a_{56} = 40 \\
+S^b_{56} = 50 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{57} = \begin{Bmatrix} T\\ B\\ D\\ E\\ G\\ H\\ J\\ L\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ 0X100\\ X1000\\ 0110X\\ 1010X\\ 1100X\\ 1X101\\ X1110\\ 1111X\end{Bmatrix} \\ \\
+S^a_{57} = 40 \\
+S^b_{57} = 50 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{58} = \begin{Bmatrix} T\\ C\\ D\\ E\\ F\\ G\\ H\\ M\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 0110X\\ 011X0\\ 1010X\\ 1100X\\ 1111X\\ 111X1\end{Bmatrix} \\ \\
+S^a_{58} = 40 \\
+S^b_{58} = 50 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{59} = \begin{Bmatrix} T\\ C\\ D\\ E\\ G\\ H\\ K\\ L\\ M\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 0110X\\ 1010X\\ 1100X\\ X1101\\ X1110\\ 1111X\end{Bmatrix} \\ \\
+S^a_{59} = 40 \\
+S^b_{59} = 50 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{60} = \begin{Bmatrix} T\\ C\\ D\\ F\\ G\\ H\\ K\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 011X0\\ 1010X\\ 1100X\\ X1101\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{60} = 40 \\
+S^b_{60} = 50 \\ \phantom{0}
+\end{array}$
+\\
+$\begin{array}{c}
+C_{61} = \begin{Bmatrix} T\\ C\\ D\\ F\\ G\\ I\\ K\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 011X0\\ 1010X\\ 11X01\\ X1101\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{61} = 40 \\
+S^b_{61} = 50 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{62} = \begin{Bmatrix} T\\ C\\ D\\ F\\ H\\ J\\ K\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 011X0\\ 1100X\\ 1X101\\ X1101\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{62} = 40 \\
+S^b_{62} = 50 \\ \phantom{0}
+\end{array}$
+ & $\begin{array}{c}
+C_{63} = \begin{Bmatrix} T\\ C\\ D\\ F\\ I\\ J\\ K\\ L\\ N\end{Bmatrix} = \begin{Bmatrix}0001X\\X0011\\ X0100\\ X1000\\ 011X0\\ 11X01\\ 1X101\\ X1101\\ X1110\\ 111X1\end{Bmatrix} \\ \\
+S^a_{63} = 40 \\
+S^b_{63} = 50 \\ \phantom{0}
+\end{array}$
+\\
+\end{longtable}\end{center}
+
+Рассмотрим следующее минимальное покрытие:
+\[\begin{array}{c}
+C_{\text{min}} = \begin{Bmatrix}0001X\\X0011\\01X00\\0X100\\0110X\\1010X\\1100X\\X1110\\111X1\end{Bmatrix} \\ \\
+S^a = 36 \\
+S^b = 45
+\end{array}\]
+
+Этому покрытию соответствует следующая МДНФ:
+\[f = \overline{x_{1}} \, \overline{x_{2}} \, \overline{x_{3}} \, x_{4} \lor \overline{x_{2}} \, \overline{x_{3}} \, x_{4} \, x_{5} \lor \overline{x_{1}} \, x_{2} \, \overline{x_{4}} \, \overline{x_{5}} \lor \overline{x_{1}} \, x_{3} \, \overline{x_{4}} \, \overline{x_{5}} \lor \overline{x_{1}} \, x_{2} \, x_{3} \, \overline{x_{4}} \lor x_{1} \, \overline{x_{2}} \, x_{3} \, \overline{x_{4}} \lor x_{1} \, x_{2} \, \overline{x_{3}} \, \overline{x_{4}} \lor x_{2} \, x_{3} \, x_{4} \, \overline{x_{5}} \lor x_{1} \, x_{2} \, x_{3} \, x_{5}\]
+\section*{Минимизация булевой функции на картах Карно}
+\subsection*{Определение МДНФ}
+\begin{minipage}{0.7\textwidth}
+\begin{karnaugh-map}[4][4][2][$x_4 x_5$][$x_2 x_3$][$x_1$]
+    \minterms{2, 3, 4, 8, 12, 13, 14, 19, 20, 21, 24, 25, 29, 30, 31}
+    \terms{11}{d}
+    \implicant{3}{2}[0]
+    \implicant{3}{3}[0, 1]
+    \implicant{12}{8}[0]
+    \implicant{4}{12}[0]
+    \implicant{12}{13}[0]
+    \implicant{4}{5}[1]
+    \implicant{8}{9}[1]
+    \implicant{14}{14}[0, 1]
+    \implicant{13}{15}[1]
+\end{karnaugh-map}
+\end{minipage}
+\begin{minipage}{0.3\textwidth - 5pt}\vfill
+\[\begin{array}{c}
+C_{\text{min}} = \begin{Bmatrix}0001X\\X0011\\01X00\\0X100\\0110X\\1010X\\1100X\\X1110\\111X1\end{Bmatrix} \\ \\
+S^a = 36 \\
+S^b = 45
+\end{array}\]
+\vfill\end{minipage}
+\[f = \overline{x_{1}} \, \overline{x_{2}} \, \overline{x_{3}} \, x_{4} \lor \overline{x_{2}} \, \overline{x_{3}} \, x_{4} \, x_{5} \lor \overline{x_{1}} \, x_{2} \, \overline{x_{4}} \, \overline{x_{5}} \lor \overline{x_{1}} \, x_{3} \, \overline{x_{4}} \, \overline{x_{5}} \lor \overline{x_{1}} \, x_{2} \, x_{3} \, \overline{x_{4}} \lor x_{1} \, \overline{x_{2}} \, x_{3} \, \overline{x_{4}} \lor x_{1} \, x_{2} \, \overline{x_{3}} \, \overline{x_{4}} \lor x_{2} \, x_{3} \, x_{4} \, \overline{x_{5}} \lor x_{1} \, x_{2} \, x_{3} \, x_{5}\]
+\subsection*{Определение МКНФ}
+\begin{minipage}{0.7\textwidth}
+\begin{karnaugh-map}[4][4][2][$x_4 x_5$][$x_2 x_3$][$x_1$]
+    \maxterms{0, 1, 5, 6, 7, 9, 10, 15, 16, 17, 18, 22, 23, 26, 27, 28}
+    \terms{11}{d}
+    \implicant{0}{1}[0, 1]
+    \implicant{7}{6}[0, 1]
+    \implicant{11}{10}[0, 1]
+    \implicant{1}{5}[0]
+    \implicantedge{1}{1}{9}{9}[0]
+    \implicantedge{0}{0}{2}{2}[1]
+    \implicant{15}{11}[0]
+    \implicant{12}{12}[1]
+\end{karnaugh-map}
+\end{minipage}
+\begin{minipage}{0.3\textwidth - 5pt}\vfill
+\[\begin{array}{c}
+C_{\text{min}} = \begin{Bmatrix}X000X\\X011X\\X101X\\00X01\\0X001\\100X0\\01X11\\11100\end{Bmatrix} \\ \\
+S^a = 30 \\
+S^b = 38
+\end{array}\]
+\vfill\end{minipage}
+\[\begin{aligned}f = \: & \left(x_{2} \lor x_{3} \lor x_{4}\right) \, \left(x_{2} \lor \overline{x_{3}} \lor \overline{x_{4}}\right) \, \left(\overline{x_{2}} \lor x_{3} \lor \overline{x_{4}}\right) \, \left(x_{1} \lor x_{2} \lor x_{4} \lor \overline{x_{5}}\right) \, \left(x_{1} \lor x_{3} \lor x_{4} \lor \overline{x_{5}}\right) \\ & \left(\overline{x_{1}} \lor x_{2} \lor x_{3} \lor x_{5}\right) \, \left(x_{1} \lor \overline{x_{2}} \lor \overline{x_{4}} \lor \overline{x_{5}}\right) \, \left(\overline{x_{1}} \lor \overline{x_{2}} \lor \overline{x_{3}} \lor x_{4} \lor x_{5}\right)\end{aligned}\]
+\section*{Преобразование минимальных форм булевой функции}
+\subsection*{Факторизация и декомпозиция МДНФ}
+\begin{flalign*}\def\arraystretch{1.5}\begin{array}{lll}
+\begin{aligned}f = \, & \overline{x_{1}} \, \overline{x_{2}} \, \overline{x_{3}} \, x_{4} \lor \overline{x_{2}} \, \overline{x_{3}} \, x_{4} \, x_{5} \lor \overline{x_{1}} \, x_{2} \, \overline{x_{4}} \, \overline{x_{5}} \lor \overline{x_{1}} \, x_{3} \, \overline{x_{4}} \, \overline{x_{5}} \lor \overline{x_{1}} \, x_{2} \, x_{3} \, \overline{x_{4}} \lor x_{1} \, \overline{x_{2}} \, x_{3} \, \overline{x_{4}} \lor x_{1} \, x_{2} \, \overline{x_{3}} \, \overline{x_{4}} \lor \\ & x_{2} \, x_{3} \, x_{4} \, \overline{x_{5}} \lor x_{1} \, x_{2} \, x_{3} \, x_{5}\end{aligned} & S_Q = 45 & \tau = 2 \\
+f = x_{1} \, \overline{x_{4}} \, \left(\overline{x_{2}} \, x_{3} \lor x_{2} \, \overline{x_{3}}\right) \lor x_{2} \, x_{3} \, \left(\overline{x_{1}} \, \overline{x_{4}} \lor x_{4} \, \overline{x_{5}} \lor x_{1} \, x_{5}\right) \lor \overline{x_{1}} \, \overline{x_{4}} \, \overline{x_{5}} \, \left(x_{2} \lor x_{3}\right) \lor \overline{x_{2}} \, \overline{x_{3}} \, x_{4} \, \left(\overline{x_{1}} \lor x_{5}\right) & S_Q = 37 & \tau = 4 \\
+\varphi = \overline{x_{2}} \, \overline{x_{3}} \\
+\overline{\varphi} = x_{2} \lor x_{3} \\
+f = x_{1} \, \overline{x_{4}} \, \left(\overline{x_{2}} \, x_{3} \lor x_{2} \, \overline{x_{3}}\right) \lor x_{2} \, x_{3} \, \left(\overline{x_{1}} \, \overline{x_{4}} \lor x_{4} \, \overline{x_{5}} \lor x_{1} \, x_{5}\right) \lor \overline{x_{1}} \, \overline{x_{4}} \, \overline{x_{5}} \, \overline{\varphi} \lor \varphi \, x_{4} \, \left(\overline{x_{1}} \lor x_{5}\right) & S_Q = 37 & \tau = 4 \\
+\text{Декомпозиция нецелесообразна} \\
+f = x_{1} \, \overline{x_{4}} \, \left(\overline{x_{2}} \, x_{3} \lor x_{2} \, \overline{x_{3}}\right) \lor x_{2} \, x_{3} \, \left(\overline{x_{1}} \, \overline{x_{4}} \lor x_{4} \, \overline{x_{5}} \lor x_{1} \, x_{5}\right) \lor \overline{x_{1}} \, \overline{x_{4}} \, \overline{x_{5}} \, \left(x_{2} \lor x_{3}\right) \lor \overline{x_{2}} \, \overline{x_{3}} \, x_{4} \, \left(\overline{x_{1}} \lor x_{5}\right) & S_Q = 37 & \tau = 4 \\
+\end{array}&&\end{flalign*}
+\subsection*{Факторизация и декомпозиция МКНФ}
+\begin{flalign*}\def\arraystretch{1.5}\begin{array}{lll}
+\begin{aligned}f = \: & \left(x_{2} \lor x_{3} \lor x_{4}\right) \, \left(x_{2} \lor \overline{x_{3}} \lor \overline{x_{4}}\right) \, \left(\overline{x_{2}} \lor x_{3} \lor \overline{x_{4}}\right) \, \left(x_{1} \lor x_{2} \lor x_{4} \lor \overline{x_{5}}\right) \, \left(x_{1} \lor x_{3} \lor x_{4} \lor \overline{x_{5}}\right) \\ & \left(\overline{x_{1}} \lor x_{2} \lor x_{3} \lor x_{5}\right) \, \left(x_{1} \lor \overline{x_{2}} \lor \overline{x_{4}} \lor \overline{x_{5}}\right) \, \left(\overline{x_{1}} \lor \overline{x_{2}} \lor \overline{x_{3}} \lor x_{4} \lor x_{5}\right)\end{aligned} & S_Q = 38 & \tau = 2 \\
+\begin{aligned}f = \: & \left(x_{2} \lor x_{3} \lor x_{4} \, \left(\overline{x_{1}} \lor x_{5}\right)\right) \, \left(\overline{x_{2}} \lor \overline{x_{4}} \lor x_{3} \, \left(x_{1} \lor \overline{x_{5}}\right)\right) \, \left(x_{2} \lor \overline{x_{3}} \lor \overline{x_{4}}\right) \\ & \left(x_{1} \lor x_{4} \lor \overline{x_{5}} \lor x_{2} \, x_{3}\right) \, \left(\overline{x_{1}} \lor \overline{x_{2}} \lor \overline{x_{3}} \lor x_{4} \lor x_{5}\right)\end{aligned} & S_Q = 33 & \tau = 4 \\
+\varphi = x_{2} \, x_{3} \\
+\overline{\varphi} = \overline{x_{2}} \lor \overline{x_{3}} \\
+\begin{aligned}f = \: & \left(x_{2} \lor x_{3} \lor x_{4} \, \left(\overline{x_{1}} \lor x_{5}\right)\right) \, \left(\overline{x_{2}} \lor \overline{x_{4}} \lor x_{3} \, \left(x_{1} \lor \overline{x_{5}}\right)\right) \, \left(x_{2} \lor \overline{x_{3}} \lor \overline{x_{4}}\right) \\ & \left(x_{1} \lor x_{4} \lor \overline{x_{5}} \lor \varphi\right) \, \left(\overline{\varphi} \lor \overline{x_{1}} \lor x_{4} \lor x_{5}\right)\end{aligned} & S_Q = 33 & \tau = 4 \\
+\text{Декомпозиция нецелесообразна} \\
+\begin{aligned}f = \: & \left(x_{2} \lor x_{3} \lor x_{4} \, \left(\overline{x_{1}} \lor x_{5}\right)\right) \, \left(\overline{x_{2}} \lor \overline{x_{4}} \lor x_{3} \, \left(x_{1} \lor \overline{x_{5}}\right)\right) \, \left(x_{2} \lor \overline{x_{3}} \lor \overline{x_{4}}\right) \\ & \left(x_{1} \lor x_{4} \lor \overline{x_{5}} \lor x_{2} \, x_{3}\right) \, \left(\overline{x_{1}} \lor \overline{x_{2}} \lor \overline{x_{3}} \lor x_{4} \lor x_{5}\right)\end{aligned} & S_Q = 33 & \tau = 4 \\
+\end{array}&&\end{flalign*}
+\section*{Синтез комбинационных схем}
+Будем анализировать схемы на следующих наборах аргументов:
+\begin{align*}
+    f([x_1 = 0, x_2 = 0, x_3 = 0, x_4 = 0, x_5 = 0]) &= 0 \\
+    f([x_1 = 0, x_2 = 0, x_3 = 0, x_4 = 0, x_5 = 1]) &= 0 \\
+    f([x_1 = 0, x_2 = 0, x_3 = 0, x_4 = 1, x_5 = 0]) &= 1 \\
+    f([x_1 = 0, x_2 = 0, x_3 = 0, x_4 = 1, x_5 = 1]) &= 1 \\
+\end{align*}
+\newpage
+\subsection*{Булев базис}
+Схема по упрощенной МДНФ:
+\[f = x_{1} \, \overline{x_{4}} \, \left(\overline{x_{2}} \, x_{3} \lor x_{2} \, \overline{x_{3}}\right) \lor x_{2} \, x_{3} \, \left(\overline{x_{1}} \, \overline{x_{4}} \lor x_{4} \, \overline{x_{5}} \lor x_{1} \, x_{5}\right) \lor \overline{x_{1}} \, \overline{x_{4}} \, \overline{x_{5}} \, \left(x_{2} \lor x_{3}\right) \lor \overline{x_{2}} \, \overline{x_{3}} \, x_{4} \, \left(\overline{x_{1}} \lor x_{5}\right)\quad(S_Q = 37, \tau = 4)\]
+\begin{center}\begin{tikzpicture}[circuit logic IEC]
+\node at (0,0) (n0) {$f$};
+\node[or gate,inputs={nnnn}] at (-1,0) (n1) {};
+\node[and gate,inputs={nnnn}] at (-2.5,-4.466666) (n2) {};
+\node[or gate,inputs={nn}] at (-4,-4.966666) (n3) {};
+\node at (-5.5,-5.1333327) (n4) {$x_5$};
+\draw (n3.input 2) -- ++(left:2mm) |- (n4.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0101}};
+\node at (-5.5,-4.799999) (n5) {$\overline{x_1}$};
+\draw (n3.input 1) -- ++(left:2mm) |- (n5.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n2.input 4) -- ++(left:2mm) |- (n3.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-4,-4.2499995) (n6) {$x_4$};
+\draw (n2.input 3) -- ++(left:5mm) |- (n6.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\node at (-4,-3.916666) (n7) {$\overline{x_3}$};
+\draw (n2.input 2) -- ++(left:3.5mm) |- (n7.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-4,-3.5833325) (n8) {$\overline{x_2}$};
+\draw (n2.input 1) -- ++(left:2mm) |- (n8.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n1.input 4) -- ++(left:2mm) |- (n2.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\node[and gate,inputs={nnnn}] at (-2.5,-2.3666663) (n9) {};
+\node[or gate,inputs={nn}] at (-4,-2.8666663) (n10) {};
+\node at (-5.5,-3.0333328) (n11) {$x_3$};
+\draw (n10.input 2) -- ++(left:2mm) |- (n11.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-5.5,-2.6999993) (n12) {$x_2$};
+\draw (n10.input 1) -- ++(left:2mm) |- (n12.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n9.input 4) -- ++(left:2mm) |- (n10.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-4,-2.1499996) (n13) {$\overline{x_5}$};
+\draw (n9.input 3) -- ++(left:5mm) |- (n13.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1010}};
+\node at (-4,-1.8166662) (n14) {$\overline{x_4}$};
+\draw (n9.input 2) -- ++(left:3.5mm) |- (n14.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node at (-4,-1.4833329) (n15) {$\overline{x_1}$};
+\draw (n9.input 1) -- ++(left:2mm) |- (n15.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n1.input 3) -- ++(left:3.5mm) |- (n9.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node[and gate,inputs={nnn}] at (-2.5,0.66666687) (n16) {};
+\node[or gate,inputs={nnn}] at (-4,0.3333336) (n17) {};
+\node[and gate,inputs={nn}] at (-5.5,-0.7666663) (n18) {};
+\node at (-7,-0.93333304) (n19) {$x_5$};
+\draw (n18.input 2) -- ++(left:2mm) |- (n19.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0101}};
+\node at (-7,-0.59999967) (n20) {$x_1$};
+\draw (n18.input 1) -- ++(left:2mm) |- (n20.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n17.input 3) -- ++(left:2mm) |- (n18.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node[and gate,inputs={nn}] at (-5.5,0.33333373) (n21) {};
+\node at (-7,0.16666704) (n22) {$\overline{x_5}$};
+\draw (n21.input 2) -- ++(left:2mm) |- (n22.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1010}};
+\node at (-7,0.50000036) (n23) {$x_4$};
+\draw (n21.input 1) -- ++(left:2mm) |- (n23.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\draw (n17.input 2) -- ++(left:3.5mm) |- (n21.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0010}};
+\node[and gate,inputs={nn}] at (-5.5,1.4333338) (n24) {};
+\node at (-7,1.266667) (n25) {$\overline{x_4}$};
+\draw (n24.input 2) -- ++(left:2mm) |- (n25.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node at (-7,1.6000004) (n26) {$\overline{x_1}$};
+\draw (n24.input 1) -- ++(left:2mm) |- (n26.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n17.input 1) -- ++(left:2mm) |- (n24.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\draw (n16.input 3) -- ++(left:2mm) |- (n17.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1110}};
+\node at (-4,2.15) (n27) {$x_3$};
+\draw (n16.input 2) -- ++(left:3.5mm) |- (n27.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-4,2.4833336) (n28) {$x_2$};
+\draw (n16.input 1) -- ++(left:2mm) |- (n28.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n1.input 2) -- ++(left:3.5mm) |- (n16.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node[and gate,inputs={nnn}] at (-2.5,4.083333) (n29) {};
+\node[or gate,inputs={nn}] at (-4,3.7499998) (n30) {};
+\node[and gate,inputs={nn}] at (-5.5,3.1999998) (n31) {};
+\node at (-7,3.0333333) (n32) {$\overline{x_3}$};
+\draw (n31.input 2) -- ++(left:2mm) |- (n32.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-7,3.3666668) (n33) {$x_2$};
+\draw (n31.input 1) -- ++(left:2mm) |- (n33.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n30.input 2) -- ++(left:2mm) |- (n31.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node[and gate,inputs={nn}] at (-5.5,4.2999997) (n34) {};
+\node at (-7,4.133333) (n35) {$x_3$};
+\draw (n34.input 2) -- ++(left:2mm) |- (n35.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-7,4.4666667) (n36) {$\overline{x_2}$};
+\draw (n34.input 1) -- ++(left:2mm) |- (n36.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n30.input 1) -- ++(left:2mm) |- (n34.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n29.input 3) -- ++(left:2mm) |- (n30.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-4,5.0166664) (n37) {$\overline{x_4}$};
+\draw (n29.input 2) -- ++(left:3.5mm) |- (n37.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node at (-4,5.35) (n38) {$x_1$};
+\draw (n29.input 1) -- ++(left:2mm) |- (n38.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n1.input 1) -- ++(left:2mm) |- (n29.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n1.output) -- ++(right:5mm) |- (n0.west) node[at start, midway, above, xshift=-2mm, yshift=-2pt]{\tiny\texttt{0011}};
+\end{tikzpicture}\end{center}
+Схема по упрощенной МКНФ:
+\[\begin{aligned}f = \: & \left(x_{2} \lor x_{3} \lor x_{4} \, \left(\overline{x_{1}} \lor x_{5}\right)\right) \, \left(\overline{x_{2}} \lor \overline{x_{4}} \lor x_{3} \, \left(x_{1} \lor \overline{x_{5}}\right)\right) \, \left(x_{2} \lor \overline{x_{3}} \lor \overline{x_{4}}\right) \, \left(x_{1} \lor x_{4} \lor \overline{x_{5}} \lor x_{2} \, x_{3}\right) \\ & \left(\overline{x_{1}} \lor \overline{x_{2}} \lor \overline{x_{3}} \lor x_{4} \lor x_{5}\right)\end{aligned}\quad(S_Q = 33, \tau = 4)\]
+\begin{center}\begin{tikzpicture}[circuit logic IEC]
+\node at (0,0) (n0) {$f$};
+\node[and gate,inputs={nnnnn}] at (-1,0) (n1) {};
+\node[or gate,inputs={nnnnn}] at (-2.5,-3.6999998) (n2) {};
+\node at (-4,-4.3666663) (n3) {$x_5$};
+\draw (n2.input 5) -- ++(left:2mm) |- (n3.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0101}};
+\node at (-4,-4.033333) (n4) {$x_4$};
+\draw (n2.input 4) -- ++(left:3.5mm) |- (n4.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\node at (-4,-3.6999993) (n5) {$\overline{x_3}$};
+\draw (n2.input 3) -- ++(left:5mm) |- (n5.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-4,-3.3666658) (n6) {$\overline{x_2}$};
+\draw (n2.input 2) -- ++(left:3.5mm) |- (n6.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-4,-3.0333323) (n7) {$\overline{x_1}$};
+\draw (n2.input 1) -- ++(left:2mm) |- (n7.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n1.input 5) -- ++(left:2mm) |- (n2.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[or gate,inputs={nnnn}] at (-2.5,-1.8166664) (n8) {};
+\node[and gate,inputs={nn}] at (-4,-2.3166664) (n9) {};
+\node at (-5.5,-2.483333) (n10) {$x_3$};
+\draw (n9.input 2) -- ++(left:2mm) |- (n10.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-5.5,-2.1499996) (n11) {$x_2$};
+\draw (n9.input 1) -- ++(left:2mm) |- (n11.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n8.input 4) -- ++(left:2mm) |- (n9.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-4,-1.5999997) (n12) {$\overline{x_5}$};
+\draw (n8.input 3) -- ++(left:5mm) |- (n12.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1010}};
+\node at (-4,-1.2666663) (n13) {$x_4$};
+\draw (n8.input 2) -- ++(left:3.5mm) |- (n13.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\node at (-4,-0.9333329) (n14) {$x_1$};
+\draw (n8.input 1) -- ++(left:2mm) |- (n14.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n1.input 4) -- ++(left:3.5mm) |- (n8.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1011}};
+\node[or gate,inputs={nnn}] at (-2.5,-0.21666634) (n15) {};
+\node at (-4,-0.5499997) (n16) {$\overline{x_4}$};
+\draw (n15.input 3) -- ++(left:2mm) |- (n16.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node at (-4,-0.21666637) (n17) {$\overline{x_3}$};
+\draw (n15.input 2) -- ++(left:3.5mm) |- (n17.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-4,0.11666697) (n18) {$x_2$};
+\draw (n15.input 1) -- ++(left:2mm) |- (n18.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n1.input 3) -- ++(left:5mm) |- (n15.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[or gate,inputs={nnn}] at (-2.5,1.3833337) (n19) {};
+\node[and gate,inputs={nn}] at (-4,1.0500004) (n20) {};
+\node[or gate,inputs={nn}] at (-5.5,0.88333374) (n21) {};
+\node at (-7,0.71666706) (n22) {$\overline{x_5}$};
+\draw (n21.input 2) -- ++(left:2mm) |- (n22.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1010}};
+\node at (-7,1.0500004) (n23) {$x_1$};
+\draw (n21.input 1) -- ++(left:2mm) |- (n23.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n20.input 2) -- ++(left:2mm) |- (n21.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1010}};
+\node at (-5.5,1.6000005) (n24) {$x_3$};
+\draw (n20.input 1) -- ++(left:2mm) |- (n24.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n19.input 3) -- ++(left:2mm) |- (n20.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-4,1.9333338) (n25) {$\overline{x_4}$};
+\draw (n19.input 2) -- ++(left:3.5mm) |- (n25.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node at (-4,2.266667) (n26) {$\overline{x_2}$};
+\draw (n19.input 1) -- ++(left:2mm) |- (n26.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n1.input 2) -- ++(left:3.5mm) |- (n19.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[or gate,inputs={nnn}] at (-2.5,3.4833336) (n27) {};
+\node[and gate,inputs={nn}] at (-4,3.1500003) (n28) {};
+\node[or gate,inputs={nn}] at (-5.5,2.9833336) (n29) {};
+\node at (-7,2.816667) (n30) {$x_5$};
+\draw (n29.input 2) -- ++(left:2mm) |- (n30.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0101}};
+\node at (-7,3.1500006) (n31) {$\overline{x_1}$};
+\draw (n29.input 1) -- ++(left:2mm) |- (n31.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n28.input 2) -- ++(left:2mm) |- (n29.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-5.5,3.7000003) (n32) {$x_4$};
+\draw (n28.input 1) -- ++(left:2mm) |- (n32.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\draw (n27.input 3) -- ++(left:2mm) |- (n28.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\node at (-4,4.033334) (n33) {$x_3$};
+\draw (n27.input 2) -- ++(left:3.5mm) |- (n33.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-4,4.3666673) (n34) {$x_2$};
+\draw (n27.input 1) -- ++(left:2mm) |- (n34.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n1.input 1) -- ++(left:2mm) |- (n27.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\draw (n1.output) -- ++(right:5mm) |- (n0.west) node[at start, midway, above, xshift=-2mm, yshift=-2pt]{\tiny\texttt{0011}};
+\end{tikzpicture}\end{center}
+\newpage
+\subsection*{Сокращенный булев базис (И, НЕ)}
+Схема по упрощенной МДНФ в базисе И, НЕ:
+\[f = \overline{\overline{x_{2} \, x_{3} \, \overline{\overline{\overline{x_{1}} \, \overline{x_{4}}} \, \overline{x_{4} \, \overline{x_{5}}} \, \overline{x_{1} \, x_{5}}}} \, \overline{\overline{x_{1}} \, \overline{x_{4}} \, \overline{x_{5}} \, \overline{\varphi}} \, \overline{\varphi \, x_{4} \, \overline{x_{1} \, \overline{x_{5}}}} \, \overline{x_{1} \, \overline{x_{2}} \, x_{3} \, \overline{x_{4}}} \, \overline{x_{1} \, x_{2} \, \overline{x_{3}} \, \overline{x_{4}}}}\quad(S_Q = 48, \tau = 8)\]
+\[\varphi = \overline{x_{2}} \, \overline{x_{3}}\]
+\begin{center}\scalebox{0.9}{\begin{tikzpicture}[circuit logic IEC]
+\node at (0,0) (n0) {$f$};
+\node[and gate,inputs={nn}] at (-17,0.20000005) (n1) {};
+\node at (-18.5,0.03333336) (n2) {$\overline{x_3}$};
+\draw (n1.input 2) -- ++(left:2mm) |- (n2.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-18.5,0.3666667) (n3) {$\overline{x_2}$};
+\draw (n1.input 1) -- ++(left:2mm) |- (n3.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[not gate] at (-15.5,-1) (not) {};
+\node[and gate,inputs={nnnnn}] at (-2.5,0) (n5) {};
+\node[and gate,inputs={nnnn}] at (-5.5,-4.583333) (n7) {};
+\node at (-7,-5.083333) (n8) {$\overline{x_4}$};
+\draw (n7.input 4) -- ++(left:2mm) |- (n8.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node at (-7,-4.7499995) (n9) {$\overline{x_3}$};
+\draw (n7.input 3) -- ++(left:3.5mm) |- (n9.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-7,-4.416666) (n10) {$x_2$};
+\draw (n7.input 2) -- ++(left:3.5mm) |- (n10.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-7,-4.0833325) (n11) {$x_1$};
+\draw (n7.input 1) -- ++(left:2mm) |- (n11.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node[not gate] at (-4,-4.583333) (n6) {};
+\draw (n7.output) -- ++(right:3mm) |- (n6.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n5.input 5) -- ++(left:2mm) |- (n6.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[and gate,inputs={nnnn}] at (-5.5,-3.2499995) (n13) {};
+\node at (-7,-3.7499995) (n14) {$\overline{x_4}$};
+\draw (n13.input 4) -- ++(left:2mm) |- (n14.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node at (-7,-3.416666) (n15) {$x_3$};
+\draw (n13.input 3) -- ++(left:3.5mm) |- (n15.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-7,-3.0833325) (n16) {$\overline{x_2}$};
+\draw (n13.input 2) -- ++(left:3.5mm) |- (n16.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-7,-2.749999) (n17) {$x_1$};
+\draw (n13.input 1) -- ++(left:2mm) |- (n17.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node[not gate] at (-4,-3.2499995) (n12) {};
+\draw (n13.output) -- ++(right:3mm) |- (n12.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n5.input 4) -- ++(left:3.5mm) |- (n12.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[and gate,inputs={nnn}] at (-5.5,-1.6999995) (n19) {};
+\node[and gate,inputs={nn}] at (-8.5,-2.0333328) (n21) {};
+\node at (-10,-2.1999993) (n22) {$\overline{x_5}$};
+\draw (n21.input 2) -- ++(left:2mm) |- (n22.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1010}};
+\node at (-10,-1.866666) (n23) {$x_1$};
+\draw (n21.input 1) -- ++(left:2mm) |- (n23.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node[not gate] at (-7,-2.0333328) (n20) {};
+\draw (n21.output) -- ++(right:3mm) |- (n20.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n19.input 3) -- ++(left:2mm) |- (n20.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-7,-1.3166661) (n24) {$x_4$};
+\draw (n19.input 2) -- ++(left:3.5mm) |- (n24.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\node at (-7,-0.98333275) (n25) {$\varphi$};
+\draw (n19.input 1) -- ++(left:2mm) |- (n25.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[not gate] at (-4,-1.6999995) (n18) {};
+\draw (n19.output) -- ++(right:3mm) |- (n18.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0011}};
+\draw (n5.input 3) -- ++(left:5mm) |- (n18.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node[and gate,inputs={nnnn}] at (-5.5,0.23333395) (n27) {};
+\node at (-7,-0.26666605) (n28) {$\overline{\varphi}$};
+\draw (n27.input 4) -- ++(left:2mm) |- (n28.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-7,0.45000064) (n29) {$\overline{x_5}$};
+\draw (n27.input 3) -- ++(left:5mm) |- (n29.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1010}};
+\node at (-7,0.783334) (n30) {$\overline{x_4}$};
+\draw (n27.input 2) -- ++(left:3.5mm) |- (n30.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node at (-7,1.1166674) (n31) {$\overline{x_1}$};
+\draw (n27.input 1) -- ++(left:2mm) |- (n31.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[not gate] at (-4,0.23333395) (n26) {};
+\draw (n27.output) -- ++(right:3mm) |- (n26.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n5.input 2) -- ++(left:3.5mm) |- (n26.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[and gate,inputs={nnn}] at (-5.5,3.2666671) (n33) {};
+\node[and gate,inputs={nnn}] at (-8.5,2.9333339) (n35) {};
+\node[and gate,inputs={nn}] at (-11.5,1.833334) (n37) {};
+\node at (-13,1.6666673) (n38) {$x_5$};
+\draw (n37.input 2) -- ++(left:2mm) |- (n38.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0101}};
+\node at (-13,2.0000007) (n39) {$x_1$};
+\draw (n37.input 1) -- ++(left:2mm) |- (n39.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node[not gate] at (-10,1.833334) (n36) {};
+\draw (n37.output) -- ++(right:3mm) |- (n36.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n35.input 3) -- ++(left:2mm) |- (n36.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[and gate,inputs={nn}] at (-11.5,2.9333339) (n41) {};
+\node at (-13,2.7666674) (n42) {$\overline{x_5}$};
+\draw (n41.input 2) -- ++(left:2mm) |- (n42.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1010}};
+\node at (-13,3.1000009) (n43) {$x_4$};
+\draw (n41.input 1) -- ++(left:2mm) |- (n43.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\node[not gate] at (-10,2.9333339) (n40) {};
+\draw (n41.output) -- ++(right:3mm) |- (n40.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0010}};
+\draw (n35.input 2) -- ++(left:3.5mm) |- (n40.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1101}};
+\node[and gate,inputs={nn}] at (-11.5,4.033334) (n45) {};
+\node at (-13,3.8666673) (n46) {$\overline{x_4}$};
+\draw (n45.input 2) -- ++(left:2mm) |- (n46.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node at (-13,4.200001) (n47) {$\overline{x_1}$};
+\draw (n45.input 1) -- ++(left:2mm) |- (n47.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[not gate] at (-10,4.033334) (n44) {};
+\draw (n45.output) -- ++(right:3mm) |- (n44.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{1100}};
+\draw (n35.input 1) -- ++(left:2mm) |- (n44.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\node[not gate] at (-7,2.9333339) (n34) {};
+\draw (n35.output) -- ++(right:3mm) |- (n34.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0001}};
+\draw (n33.input 3) -- ++(left:2mm) |- (n34.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1110}};
+\node at (-7,4.7500005) (n48) {$x_3$};
+\draw (n33.input 2) -- ++(left:3.5mm) |- (n48.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-7,5.083334) (n49) {$x_2$};
+\draw (n33.input 1) -- ++(left:2mm) |- (n49.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node[not gate] at (-4,3.2666671) (n32) {};
+\draw (n33.output) -- ++(right:3mm) |- (n32.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n5.input 1) -- ++(left:2mm) |- (n32.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[not gate] at (-1,0) (n4) {};
+\draw (n5.output) -- ++(right:3mm) |- (n4.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (c0) at (-16.19,0.20000005) {};
+\draw (n1.output) -- (c0) node[at start, midway, above, xshift=0.2mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (c0) |- (not.input);
+\draw (not.output) -- (-13.8,-1) node[near start, midway, above, xshift=-4mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (c0) -- (-14,0.20000005);
+\draw (-14,-0.98333275) -- (n25.west);
+\draw (-14,-0.98333275) -- (-14, 0.20000005);
+\draw (-13.8,-0.26666605) -- (n28.west);
+\draw (-13.8,-1) -- (-13.8, -0.26666605);
+\draw (n4.output) -- ++(right:5mm) |- (n0.west) node[at start, midway, above, xshift=-2mm, yshift=-2pt]{\tiny\texttt{0011}};
+\end{tikzpicture}}\end{center}
+Схема по упрощенной МКНФ в базисе И, НЕ:
+\[f = \overline{\overline{x_{2}} \, \overline{x_{3}} \, \overline{x_{4} \, \overline{x_{1} \, \overline{x_{5}}}}} \, \overline{x_{2} \, x_{4} \, \overline{x_{3} \, \overline{\overline{x_{1}} \, x_{5}}}} \, \overline{\overline{x_{2}} \, x_{3} \, x_{4}} \, \overline{\overline{x_{1}} \, \overline{x_{4}} \, x_{5} \, \overline{\varphi}} \, \overline{\varphi \, x_{1} \, \overline{x_{4}} \, \overline{x_{5}}}\quad(S_Q = 42, \tau = 7)\]
+\[\varphi = x_{2} \, x_{3}\]
+\begin{center}\begin{tikzpicture}[circuit logic IEC]
+\node at (0,0) (n0) {$f$};
+\node[and gate,inputs={nn}] at (-15.5,0.20000005) (n1) {};
+\node at (-17,0.03333336) (n2) {$x_3$};
+\draw (n1.input 2) -- ++(left:2mm) |- (n2.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-17,0.3666667) (n3) {$x_2$};
+\draw (n1.input 1) -- ++(left:2mm) |- (n3.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node[not gate] at (-14,-1) (not) {};
+\node[and gate,inputs={nnnnn}] at (-1,0) (n4) {};
+\node[and gate,inputs={nnnn}] at (-4,-3.6999998) (n6) {};
+\node at (-5.5,-4.2) (n7) {$\overline{x_5}$};
+\draw (n6.input 4) -- ++(left:2mm) |- (n7.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1010}};
+\node at (-5.5,-3.8666663) (n8) {$\overline{x_4}$};
+\draw (n6.input 3) -- ++(left:3.5mm) |- (n8.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node at (-5.5,-3.5333328) (n9) {$x_1$};
+\draw (n6.input 2) -- ++(left:3.5mm) |- (n9.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-5.5,-3.1999993) (n10) {$\varphi$};
+\draw (n6.input 1) -- ++(left:2mm) |- (n10.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node[not gate] at (-2.5,-3.6999998) (n5) {};
+\draw (n6.output) -- ++(right:3mm) |- (n5.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n4.input 5) -- ++(left:2mm) |- (n5.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[and gate,inputs={nnnn}] at (-4,-1.9833331) (n12) {};
+\node at (-5.5,-2.483333) (n13) {$\overline{\varphi}$};
+\draw (n12.input 4) -- ++(left:2mm) |- (n13.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-5.5,-1.7666664) (n14) {$x_5$};
+\draw (n12.input 3) -- ++(left:5mm) |- (n14.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0101}};
+\node at (-5.5,-1.433333) (n15) {$\overline{x_4}$};
+\draw (n12.input 2) -- ++(left:3.5mm) |- (n15.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node at (-5.5,-1.0999997) (n16) {$\overline{x_1}$};
+\draw (n12.input 1) -- ++(left:2mm) |- (n16.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[not gate] at (-2.5,-1.9833331) (n11) {};
+\draw (n12.output) -- ++(right:3mm) |- (n11.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0100}};
+\draw (n4.input 4) -- ++(left:3.5mm) |- (n11.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1011}};
+\node[and gate,inputs={nnn}] at (-4,-0.3833331) (n18) {};
+\node at (-5.5,-0.71666646) (n19) {$x_4$};
+\draw (n18.input 3) -- ++(left:2mm) |- (n19.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\node at (-5.5,-0.38333312) (n20) {$x_3$};
+\draw (n18.input 2) -- ++(left:3.5mm) |- (n20.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-5.5,-0.049999774) (n21) {$\overline{x_2}$};
+\draw (n18.input 1) -- ++(left:2mm) |- (n21.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[not gate] at (-2.5,-0.3833331) (n17) {};
+\draw (n18.output) -- ++(right:3mm) |- (n17.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n4.input 3) -- ++(left:5mm) |- (n17.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[and gate,inputs={nnn}] at (-4,1.2166669) (n23) {};
+\node[and gate,inputs={nn}] at (-7,0.8833336) (n25) {};
+\node[and gate,inputs={nn}] at (-10,0.71666694) (n27) {};
+\node at (-11.5,0.55000025) (n28) {$x_5$};
+\draw (n27.input 2) -- ++(left:2mm) |- (n28.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0101}};
+\node at (-11.5,0.88333356) (n29) {$\overline{x_1}$};
+\draw (n27.input 1) -- ++(left:2mm) |- (n29.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[not gate] at (-8.5,0.71666694) (n26) {};
+\draw (n27.output) -- ++(right:3mm) |- (n26.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0101}};
+\draw (n25.input 2) -- ++(left:2mm) |- (n26.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1010}};
+\node at (-8.5,1.4333336) (n30) {$x_3$};
+\draw (n25.input 1) -- ++(left:2mm) |- (n30.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node[not gate] at (-5.5,0.8833336) (n24) {};
+\draw (n25.output) -- ++(right:3mm) |- (n24.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n23.input 3) -- ++(left:2mm) |- (n24.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-5.5,1.766667) (n31) {$x_4$};
+\draw (n23.input 2) -- ++(left:3.5mm) |- (n31.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\node at (-5.5,2.1000004) (n32) {$x_2$};
+\draw (n23.input 1) -- ++(left:2mm) |- (n32.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node[not gate] at (-2.5,1.2166669) (n22) {};
+\draw (n23.output) -- ++(right:3mm) |- (n22.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n4.input 2) -- ++(left:3.5mm) |- (n22.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[and gate,inputs={nnn}] at (-4,3.316667) (n34) {};
+\node[and gate,inputs={nn}] at (-7,2.9833338) (n36) {};
+\node[and gate,inputs={nn}] at (-10,2.816667) (n38) {};
+\node at (-11.5,2.6500006) (n39) {$\overline{x_5}$};
+\draw (n38.input 2) -- ++(left:2mm) |- (n39.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1010}};
+\node at (-11.5,2.983334) (n40) {$x_1$};
+\draw (n38.input 1) -- ++(left:2mm) |- (n40.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node[not gate] at (-8.5,2.816667) (n37) {};
+\draw (n38.output) -- ++(right:3mm) |- (n37.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n36.input 2) -- ++(left:2mm) |- (n37.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-8.5,3.5333338) (n41) {$x_4$};
+\draw (n36.input 1) -- ++(left:2mm) |- (n41.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\node[not gate] at (-5.5,2.9833338) (n35) {};
+\draw (n36.output) -- ++(right:3mm) |- (n35.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0011}};
+\draw (n34.input 3) -- ++(left:2mm) |- (n35.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node at (-5.5,3.8666673) (n42) {$\overline{x_3}$};
+\draw (n34.input 2) -- ++(left:3.5mm) |- (n42.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-5.5,4.200001) (n43) {$\overline{x_2}$};
+\draw (n34.input 1) -- ++(left:2mm) |- (n43.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[not gate] at (-2.5,3.316667) (n33) {};
+\draw (n34.output) -- ++(right:3mm) |- (n33.west) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{1100}};
+\draw (n4.input 1) -- ++(left:2mm) |- (n33.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (c0) at (-14.69,0.20000005) {};
+\draw (n1.output) -- (c0) node[at start, midway, above, xshift=0.2mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (c0) |- (not.input);
+\draw (not.output) -- (-12.3,-1) node[near start, midway, above, xshift=-4mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (c0) -- (-12.5,0.20000005);
+\draw (-12.5,-3.1999993) -- (n10.west);
+\draw (-12.5,-3.1999993) -- (-12.5, 0.20000005);
+\draw (-12.3,-2.483333) -- (n13.west);
+\draw (-12.3,-2.483333) -- (-12.3, -1);
+\draw (n4.output) -- ++(right:5mm) |- (n0.west) node[at start, midway, above, xshift=-2mm, yshift=-2pt]{\tiny\texttt{0011}};
+\end{tikzpicture}\end{center}
+\newpage
+\subsection*{Универсальный базис (И-НЕ, 2 входа)}
+Схема по упрощенной МДНФ в базисе И-НЕ с ограничением на число входов:
+\[f = \overline{\overline{\overline{\overline{x_{1} \, \overline{\overline{\overline{x_{4}} \, \overline{\overline{\overline{x_{2}} \, x_{3}} \, \overline{x_{2} \, \overline{x_{3}}}}}}} \, \overline{x_{2} \, \overline{\overline{x_{3} \, \overline{\overline{\overline{x_{1}} \, \overline{x_{4}}} \, \overline{\overline{\overline{x_{4} \, \overline{x_{5}}} \, \overline{x_{1} \, x_{5}}}}}}}}}} \, \overline{\overline{\overline{\overline{\overline{\overline{x_{1}} \, \overline{x_{4}}}} \, \overline{\overline{\overline{x_{5}} \, \overline{\overline{x_{2}} \, \overline{x_{3}}}}}} \, \overline{\overline{\overline{\overline{x_{2}} \, \overline{x_{3}}}} \, \overline{\overline{x_{4} \, \overline{x_{1} \, \overline{x_{5}}}}}}}}}\quad(S_Q = 64, \tau = 10)\]
+\begin{center}\begin{tikzpicture}[circuit logic IEC]
+\node at (0,0) (n0) {$f$};
+\node[nand gate,inputs={nn}] at (-1,0) (n1) {};
+\node[nand gate,inputs={nn}] at (-4,-3.4166663) (n3) {};
+\node[nand gate,inputs={nn}] at (-5.5,-4.683333) (n4) {};
+\node[nand gate,inputs={nn}] at (-8.5,-5.233333) (n6) {};
+\node[nand gate,inputs={nn}] at (-10,-5.3999996) (n7) {};
+\node at (-11.5,-5.566666) (n8) {$\overline{x_5}$};
+\draw (n7.input 2) -- ++(left:2mm) |- (n8.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1010}};
+\node at (-11.5,-5.2333326) (n9) {$x_1$};
+\draw (n7.input 1) -- ++(left:2mm) |- (n9.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n6.input 2) -- ++(left:2mm) |- (n7.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-10,-4.683333) (n10) {$x_4$};
+\draw (n6.input 1) -- ++(left:2mm) |- (n10.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\node[nand gate] at (-7,-5.233333) (n5) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (n11) at (-7.5,-5.233333) {};
+\draw (n11) |- (n5.input 1);
+\draw (n11) |- (n5.input 2);
+\draw (n6.output) -- ++(right:3mm) |- (n11) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{1100}};
+\draw (n4.input 2) -- ++(left:2mm) |- (n5.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\node[nand gate,inputs={nn}] at (-8.5,-3.9666662) (n13) {};
+\node at (-10,-4.1333327) (n14) {$\overline{x_3}$};
+\draw (n13.input 2) -- ++(left:2mm) |- (n14.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-10,-3.7999992) (n15) {$\overline{x_2}$};
+\draw (n13.input 1) -- ++(left:2mm) |- (n15.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[nand gate] at (-7,-3.9666662) (n12) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (n16) at (-7.5,-3.9666662) {};
+\draw (n16) |- (n12.input 1);
+\draw (n16) |- (n12.input 2);
+\draw (n13.output) -- ++(right:3mm) |- (n16) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n4.input 1) -- ++(left:2mm) |- (n12.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n3.input 2) -- ++(left:2mm) |- (n4.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node[nand gate,inputs={nn}] at (-5.5,-2.1499996) (n17) {};
+\node[nand gate,inputs={nn}] at (-8.5,-2.6999996) (n19) {};
+\node[nand gate,inputs={nn}] at (-10,-2.8666663) (n20) {};
+\node at (-11.5,-3.0333328) (n21) {$\overline{x_3}$};
+\draw (n20.input 2) -- ++(left:2mm) |- (n21.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-11.5,-2.6999993) (n22) {$\overline{x_2}$};
+\draw (n20.input 1) -- ++(left:2mm) |- (n22.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n19.input 2) -- ++(left:2mm) |- (n20.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-10,-2.1499996) (n23) {$\overline{x_5}$};
+\draw (n19.input 1) -- ++(left:2mm) |- (n23.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1010}};
+\node[nand gate] at (-7,-2.6999996) (n18) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (n24) at (-7.5,-2.6999996) {};
+\draw (n24) |- (n18.input 1);
+\draw (n24) |- (n18.input 2);
+\draw (n19.output) -- ++(right:3mm) |- (n24) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n17.input 2) -- ++(left:2mm) |- (n18.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node[nand gate,inputs={nn}] at (-8.5,-1.4333329) (n26) {};
+\node at (-10,-1.5999995) (n27) {$\overline{x_4}$};
+\draw (n26.input 2) -- ++(left:2mm) |- (n27.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node at (-10,-1.2666662) (n28) {$\overline{x_1}$};
+\draw (n26.input 1) -- ++(left:2mm) |- (n28.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[nand gate] at (-7,-1.4333329) (n25) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (n29) at (-7.5,-1.4333329) {};
+\draw (n29) |- (n25.input 1);
+\draw (n29) |- (n25.input 2);
+\draw (n26.output) -- ++(right:3mm) |- (n29) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0011}};
+\draw (n17.input 1) -- ++(left:2mm) |- (n25.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\draw (n3.input 1) -- ++(left:2mm) |- (n17.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[nand gate] at (-2.5,-3.4166663) (n2) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (n30) at (-3,-3.4166663) {};
+\draw (n30) |- (n2.input 1);
+\draw (n30) |- (n2.input 2);
+\draw (n3.output) -- ++(right:3mm) |- (n30) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0011}};
+\draw (n1.input 2) -- ++(left:2mm) |- (n2.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node[nand gate,inputs={nn}] at (-4,2.5333333) (n32) {};
+\node[nand gate,inputs={nn}] at (-5.5,1.1000001) (n33) {};
+\node[nand gate,inputs={nn}] at (-8.5,0.9333335) (n35) {};
+\node[nand gate,inputs={nn}] at (-10,0.7666669) (n36) {};
+\node[nand gate,inputs={nn}] at (-13,0.21666694) (n38) {};
+\node[nand gate,inputs={nn}] at (-14.5,-0.33333302) (n39) {};
+\node at (-16,-0.4999997) (n40) {$x_5$};
+\draw (n39.input 2) -- ++(left:2mm) |- (n40.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0101}};
+\node at (-16,-0.16666636) (n41) {$x_1$};
+\draw (n39.input 1) -- ++(left:2mm) |- (n41.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n38.input 2) -- ++(left:2mm) |- (n39.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[nand gate,inputs={nn}] at (-14.5,0.766667) (n42) {};
+\node at (-16,0.6000003) (n43) {$\overline{x_5}$};
+\draw (n42.input 2) -- ++(left:2mm) |- (n43.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1010}};
+\node at (-16,0.93333364) (n44) {$x_4$};
+\draw (n42.input 1) -- ++(left:2mm) |- (n44.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\draw (n38.input 1) -- ++(left:2mm) |- (n42.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1101}};
+\node[nand gate] at (-11.5,0.21666694) (n37) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (n45) at (-12,0.21666694) {};
+\draw (n45) |- (n37.input 1);
+\draw (n45) |- (n37.input 2);
+\draw (n38.output) -- ++(right:3mm) |- (n45) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0010}};
+\draw (n36.input 2) -- ++(left:2mm) |- (n37.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1101}};
+\node[nand gate,inputs={nn}] at (-11.5,1.8666669) (n46) {};
+\node at (-13,1.7000002) (n47) {$\overline{x_4}$};
+\draw (n46.input 2) -- ++(left:2mm) |- (n47.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node at (-13,2.0333335) (n48) {$\overline{x_1}$};
+\draw (n46.input 1) -- ++(left:2mm) |- (n48.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n36.input 1) -- ++(left:2mm) |- (n46.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\draw (n35.input 2) -- ++(left:2mm) |- (n36.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1110}};
+\node at (-10,2.5833335) (n49) {$x_3$};
+\draw (n35.input 1) -- ++(left:2mm) |- (n49.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node[nand gate] at (-7,0.9333335) (n34) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (n50) at (-7.5,0.9333335) {};
+\draw (n50) |- (n34.input 1);
+\draw (n50) |- (n34.input 2);
+\draw (n35.output) -- ++(right:3mm) |- (n50) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n33.input 2) -- ++(left:2mm) |- (n34.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-7,2.916667) (n51) {$x_2$};
+\draw (n33.input 1) -- ++(left:2mm) |- (n51.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n32.input 2) -- ++(left:2mm) |- (n33.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[nand gate,inputs={nn}] at (-5.5,4.5166664) (n52) {};
+\node[nand gate,inputs={nn}] at (-8.5,4.35) (n54) {};
+\node[nand gate,inputs={nn}] at (-10,4.1833334) (n55) {};
+\node[nand gate,inputs={nn}] at (-11.5,3.6333334) (n56) {};
+\node at (-13,3.4666667) (n57) {$\overline{x_3}$};
+\draw (n56.input 2) -- ++(left:2mm) |- (n57.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-13,3.8000002) (n58) {$x_2$};
+\draw (n56.input 1) -- ++(left:2mm) |- (n58.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n55.input 2) -- ++(left:2mm) |- (n56.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[nand gate,inputs={nn}] at (-11.5,4.7333336) (n59) {};
+\node at (-13,4.566667) (n60) {$x_3$};
+\draw (n59.input 2) -- ++(left:2mm) |- (n60.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-13,4.9000006) (n61) {$\overline{x_2}$};
+\draw (n59.input 1) -- ++(left:2mm) |- (n61.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n55.input 1) -- ++(left:2mm) |- (n59.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n54.input 2) -- ++(left:2mm) |- (n55.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-10,5.4500003) (n62) {$\overline{x_4}$};
+\draw (n54.input 1) -- ++(left:2mm) |- (n62.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node[nand gate] at (-7,4.35) (n53) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (n63) at (-7.5,4.35) {};
+\draw (n63) |- (n53.input 1);
+\draw (n63) |- (n53.input 2);
+\draw (n54.output) -- ++(right:3mm) |- (n63) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n52.input 2) -- ++(left:2mm) |- (n53.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-7,5.7833333) (n64) {$x_1$};
+\draw (n52.input 1) -- ++(left:2mm) |- (n64.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n32.input 1) -- ++(left:2mm) |- (n52.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[nand gate] at (-2.5,2.5333333) (n31) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (n65) at (-3,2.5333333) {};
+\draw (n65) |- (n31.input 1);
+\draw (n65) |- (n31.input 2);
+\draw (n32.output) -- ++(right:3mm) |- (n65) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n1.input 1) -- ++(left:2mm) |- (n31.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n1.output) -- ++(right:5mm) |- (n0.west) node[at start, midway, above, xshift=-2mm, yshift=-2pt]{\tiny\texttt{0011}};
+\end{tikzpicture}\end{center}
+\newpage
+Схема по упрощенной МКНФ в базисе И-НЕ с ограничением на число входов:
+\[f = \overline{\overline{\overline{\overline{\overline{\overline{x_{3} \, \overline{\overline{x_{1}} \, x_{5}}} \, \overline{\overline{\overline{x_{2}} \, \overline{x_{4}}} \, \overline{x_{2} \, x_{4}}}} \, \overline{x_{1} \, \overline{\overline{\overline{x_{5}} \, \overline{\overline{\overline{x_{2}} \, \overline{x_{3}}} \, \overline{x_{2} \, \overline{\overline{x_{3} \, \overline{x_{4}}}}}}}}}}} \, \overline{\overline{\overline{\overline{x_{2}} \, \overline{\overline{x_{3} \, x_{4}}}} \, \overline{\overline{\overline{\overline{x_{1}} \, \overline{x_{3}}}} \, \overline{\overline{\overline{x_{4}} \, x_{5}}}}}}}}\quad(S_Q = 56, \tau = 11)\]
+\begin{center}\begin{tikzpicture}[circuit logic IEC]
+\node at (0,0) (n0) {$f$};
+\node[nand gate,inputs={nn}] at (-2.5,0) (n2) {};
+\node[nand gate,inputs={nn}] at (-5.5,-3.4166667) (n4) {};
+\node[nand gate,inputs={nn}] at (-7,-4.133333) (n5) {};
+\node[nand gate,inputs={nn}] at (-10,-4.6833334) (n7) {};
+\node at (-11.5,-4.85) (n8) {$x_5$};
+\draw (n7.input 2) -- ++(left:2mm) |- (n8.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0101}};
+\node at (-11.5,-4.5166664) (n9) {$\overline{x_4}$};
+\draw (n7.input 1) -- ++(left:2mm) |- (n9.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node[nand gate] at (-8.5,-4.6833334) (n6) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (n10) at (-9,-4.6833334) {};
+\draw (n10) |- (n6.input 1);
+\draw (n10) |- (n6.input 2);
+\draw (n7.output) -- ++(right:3mm) |- (n10) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{1011}};
+\draw (n5.input 2) -- ++(left:2mm) |- (n6.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0100}};
+\node[nand gate,inputs={nn}] at (-10,-3.5833335) (n12) {};
+\node at (-11.5,-3.75) (n13) {$\overline{x_3}$};
+\draw (n12.input 2) -- ++(left:2mm) |- (n13.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-11.5,-3.4166665) (n14) {$\overline{x_1}$};
+\draw (n12.input 1) -- ++(left:2mm) |- (n14.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[nand gate] at (-8.5,-3.5833335) (n11) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (n15) at (-9,-3.5833335) {};
+\draw (n15) |- (n11.input 1);
+\draw (n15) |- (n11.input 2);
+\draw (n12.output) -- ++(right:3mm) |- (n15) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n5.input 1) -- ++(left:2mm) |- (n11.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n4.input 2) -- ++(left:2mm) |- (n5.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1011}};
+\node[nand gate,inputs={nn}] at (-7,-2.3166664) (n16) {};
+\node[nand gate,inputs={nn}] at (-10,-2.483333) (n18) {};
+\node at (-11.5,-2.6499996) (n19) {$x_4$};
+\draw (n18.input 2) -- ++(left:2mm) |- (n19.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\node at (-11.5,-2.3166661) (n20) {$x_3$};
+\draw (n18.input 1) -- ++(left:2mm) |- (n20.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node[nand gate] at (-8.5,-2.483333) (n17) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (n21) at (-9,-2.483333) {};
+\draw (n21) |- (n17.input 1);
+\draw (n21) |- (n17.input 2);
+\draw (n18.output) -- ++(right:3mm) |- (n21) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n16.input 2) -- ++(left:2mm) |- (n17.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-8.5,-1.7666664) (n22) {$\overline{x_2}$};
+\draw (n16.input 1) -- ++(left:2mm) |- (n22.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n4.input 1) -- ++(left:2mm) |- (n16.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[nand gate] at (-4,-3.4166667) (n3) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (n23) at (-4.5,-3.4166667) {};
+\draw (n23) |- (n3.input 1);
+\draw (n23) |- (n3.input 2);
+\draw (n4.output) -- ++(right:3mm) |- (n23) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0100}};
+\draw (n2.input 2) -- ++(left:2mm) |- (n3.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1011}};
+\node[nand gate,inputs={nn}] at (-5.5,1.8166665) (n25) {};
+\node[nand gate,inputs={nn}] at (-7,-0.00000011920929) (n26) {};
+\node[nand gate,inputs={nn}] at (-10,-0.16666675) (n28) {};
+\node[nand gate,inputs={nn}] at (-11.5,-0.33333337) (n29) {};
+\node[nand gate,inputs={nn}] at (-13,-0.8833334) (n30) {};
+\node[nand gate,inputs={nn}] at (-16,-1.0500001) (n32) {};
+\node at (-17.5,-1.2166668) (n33) {$\overline{x_4}$};
+\draw (n32.input 2) -- ++(left:2mm) |- (n33.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node at (-17.5,-0.88333344) (n34) {$x_3$};
+\draw (n32.input 1) -- ++(left:2mm) |- (n34.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node[nand gate] at (-14.5,-1.0500001) (n31) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (n35) at (-15,-1.0500001) {};
+\draw (n35) |- (n31.input 1);
+\draw (n35) |- (n31.input 2);
+\draw (n32.output) -- ++(right:3mm) |- (n35) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n30.input 2) -- ++(left:2mm) |- (n31.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\node at (-14.5,-0.33333337) (n36) {$x_2$};
+\draw (n30.input 1) -- ++(left:2mm) |- (n36.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n29.input 2) -- ++(left:2mm) |- (n30.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[nand gate,inputs={nn}] at (-13,0.38333333) (n37) {};
+\node at (-14.5,0.21666664) (n38) {$\overline{x_3}$};
+\draw (n37.input 2) -- ++(left:2mm) |- (n38.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-14.5,0.54999995) (n39) {$\overline{x_2}$};
+\draw (n37.input 1) -- ++(left:2mm) |- (n39.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n29.input 1) -- ++(left:2mm) |- (n37.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n28.input 2) -- ++(left:2mm) |- (n29.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node at (-11.5,1.1) (n40) {$\overline{x_5}$};
+\draw (n28.input 1) -- ++(left:2mm) |- (n40.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1010}};
+\node[nand gate] at (-8.5,-0.16666675) (n27) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (n41) at (-9,-0.16666675) {};
+\draw (n41) |- (n27.input 1);
+\draw (n41) |- (n27.input 2);
+\draw (n28.output) -- ++(right:3mm) |- (n41) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{0101}};
+\draw (n26.input 2) -- ++(left:2mm) |- (n27.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1010}};
+\node at (-8.5,1.4333333) (n42) {$x_1$};
+\draw (n26.input 1) -- ++(left:2mm) |- (n42.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n25.input 2) -- ++(left:2mm) |- (n26.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[nand gate,inputs={nn}] at (-7,3.4166665) (n43) {};
+\node[nand gate,inputs={nn}] at (-8.5,2.6999998) (n44) {};
+\node[nand gate,inputs={nn}] at (-10,2.1499999) (n45) {};
+\node at (-11.5,1.9833332) (n46) {$x_4$};
+\draw (n45.input 2) -- ++(left:2mm) |- (n46.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\node at (-11.5,2.3166666) (n47) {$x_2$};
+\draw (n45.input 1) -- ++(left:2mm) |- (n47.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n44.input 2) -- ++(left:2mm) |- (n45.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\node[nand gate,inputs={nn}] at (-10,3.25) (n48) {};
+\node at (-11.5,3.0833335) (n49) {$\overline{x_4}$};
+\draw (n48.input 2) -- ++(left:2mm) |- (n49.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node at (-11.5,3.416667) (n50) {$\overline{x_2}$};
+\draw (n48.input 1) -- ++(left:2mm) |- (n50.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n44.input 1) -- ++(left:2mm) |- (n48.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\draw (n43.input 2) -- ++(left:2mm) |- (n44.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1100}};
+\node[nand gate,inputs={nn}] at (-8.5,4.5166664) (n51) {};
+\node[nand gate,inputs={nn}] at (-10,4.3499994) (n52) {};
+\node at (-11.5,4.183333) (n53) {$x_5$};
+\draw (n52.input 2) -- ++(left:2mm) |- (n53.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0101}};
+\node at (-11.5,4.5166664) (n54) {$\overline{x_1}$};
+\draw (n52.input 1) -- ++(left:2mm) |- (n54.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n51.input 2) -- ++(left:2mm) |- (n52.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1010}};
+\node at (-10,5.066666) (n55) {$x_3$};
+\draw (n51.input 1) -- ++(left:2mm) |- (n55.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0000}};
+\draw (n43.input 1) -- ++(left:2mm) |- (n51.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{1111}};
+\draw (n25.input 1) -- ++(left:2mm) |- (n43.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\node[nand gate] at (-4,1.8166665) (n24) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (n56) at (-4.5,1.8166665) {};
+\draw (n56) |- (n24.input 1);
+\draw (n56) |- (n24.input 2);
+\draw (n25.output) -- ++(right:3mm) |- (n56) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{1100}};
+\draw (n2.input 1) -- ++(left:2mm) |- (n24.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\tiny\texttt{0011}};
+\node[nand gate] at (-1,0) (n1) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (n57) at (-1.5,0) {};
+\draw (n57) |- (n1.input 1);
+\draw (n57) |- (n1.input 2);
+\draw (n2.output) -- ++(right:3mm) |- (n57) node[at start, above, xshift=-0.3mm, yshift=-2pt]{\tiny\texttt{1100}};
+\draw (n1.output) -- ++(right:5mm) |- (n0.west) node[at start, midway, above, xshift=-2mm, yshift=-2pt]{\tiny\texttt{0011}};
+\end{tikzpicture}\end{center}
+
+\end{document}
+
+
+

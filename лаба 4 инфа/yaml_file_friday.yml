@@ -1,0 +1,21 @@
+group_name: P3116
+date: Пятница
+schedule:
+  - subject1: 
+        Title: Математический анализ
+        class format: Очный
+        type: Лекция
+        campus: ул.Ломоносова, д.9, лит. А
+        time:
+            start: 11:40
+            end: 13:10
+        auditory: уд. 2202
+        teacher: Попов Игорь Юрьевич
+  - subject2: 
+        title: Математический анализ
+        class_format: Очный
+        type: Практика
+        campus: ул.Ломоносова, д.9, лит. М
+        time:
+            start: 13:30
+            end: 15:00

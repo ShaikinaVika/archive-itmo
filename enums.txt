@@ -1,0 +1,43 @@
+DROP TABLE IF EXISTS users CASCADE;
+DROP TABLE IF EXISTS vehicles CASCADE;
+DROP TABLE IF EXISTS coordinates CASCADE;
+DROP TYPE IF EXISTS vehicletype CASCADE;
+DROP TYPE IF EXISTS fueltype CASCADE;
+
+create type vehicletype as enum(
+'HELICOPTER', 
+'DRONE', 
+'SUBMARINE', 
+'CHOPPER', 
+'SPACESHIP');
+
+create type fueltype as enum(
+'KEROSENE', 
+'ALCOHOL', 
+'PLASMA', 
+'ANTIMATTER');
+
+CREATE TABLE users (
+id SERIAL PRIMARY KEY,
+username VARCHAR(90) UNIQUE,
+password TEXT,
+salt VARCHAR(90)
+);
+
+CREATE TABLE coordinates (
+id SERIAL PRIMARY KEY,
+x INT,
+y FLOAT
+);
+
+CREATE TABLE vehicles (
+id SERIAL PRIMARY KEY,
+name VARCHAR(80),
+coordinates INT REFERENCES coordinates(id),
+creationDate TIMESTAMP,
+enginePower BIGINT,
+distanceTravelled BIGINT,
+vehicleType vehicletype,
+fuelType fueltype,
+ownerID INT REFERENCES users(id)
+);

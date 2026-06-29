@@ -1,0 +1,315 @@
+\documentclass{article}
+
+\usepackage[a4paper,left=2cm,right=2cm,top=2cm,bottom=1cm,footskip=.5cm]{geometry}
+
+\usepackage{fontspec}
+\setmainfont{CMU Serif}
+\setsansfont{CMU Sans Serif}
+\setmonofont{CMU Typewriter Text}
+
+\usepackage[russian]{babel}
+
+\usepackage{mathtools}
+\usepackage{karnaugh-map}
+\usepackage{tikz}
+\usetikzlibrary {circuits.logic.IEC}
+
+\begin{document}
+
+\begin{center}
+    УНИВЕРСИТЕТ ИТМО \\
+    Факультет программной инженерии и компьютерной техники \\
+    Дисциплина «Дискретная математика»
+    
+    \vspace{5cm}
+
+    \large
+    \textbf{Курсовая работа} \\
+    Часть 2 \\
+    Вариант 84
+\end{center}
+
+\vspace{2cm}
+
+\hfill\begin{minipage}{0.35\linewidth}
+Студент \\
+XXX XXX XXX \\
+P31XX \\
+
+Преподаватель \\
+Поляков Владимир Иванович
+\end{minipage}
+
+\vfill
+
+\begin{center}
+    Санкт-Петербург, 2024 г.
+\end{center}
+
+\thispagestyle{empty}
+\newpage
+
+\section*{Задание}
+Построить комбинационную схему реализующую функцию $C = A * B$ ($C$ --- 4 бита, $A$ и $B$ --- по 2 бита, $A \neq 0$) при $t = 0$ и функцию $C = A / B$ ($c_1 c_2$ --- частное, $c_3 c_4$ --- остаток, $A \neq 0$ и $B \neq 0$) при $t = 1$.
+\section*{Таблица истинности}
+\begin{center}\begin{tabular}{|c|c|cc|cc|cccc|}
+    \hline № & $t$ & $a_1$ & $a_2$ & $b_1$ & $b_2$ & $c_1$ & $c_2$ & $c_3$ & $c_4$ \\ \hline
+    0 & 0 & 0 & 0 & 0 & 0 & d & d & d & d \\ \hline
+    1 & 0 & 0 & 0 & 0 & 1 & d & d & d & d \\ \hline
+    2 & 0 & 0 & 0 & 1 & 0 & d & d & d & d \\ \hline
+    3 & 0 & 0 & 0 & 1 & 1 & d & d & d & d \\ \hline
+    4 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\ \hline
+    5 & 0 & 0 & 1 & 0 & 1 & 0 & 0 & 0 & 1 \\ \hline
+    6 & 0 & 0 & 1 & 1 & 0 & 0 & 0 & 1 & 0 \\ \hline
+    7 & 0 & 0 & 1 & 1 & 1 & 0 & 0 & 1 & 1 \\ \hline
+    8 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ \hline
+    9 & 0 & 1 & 0 & 0 & 1 & 0 & 0 & 1 & 0 \\ \hline
+    10 & 0 & 1 & 0 & 1 & 0 & 0 & 1 & 0 & 0 \\ \hline
+    11 & 0 & 1 & 0 & 1 & 1 & 0 & 1 & 1 & 0 \\ \hline
+    12 & 0 & 1 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\ \hline
+    13 & 0 & 1 & 1 & 0 & 1 & 0 & 0 & 1 & 1 \\ \hline
+    14 & 0 & 1 & 1 & 1 & 0 & 0 & 1 & 1 & 0 \\ \hline
+    15 & 0 & 1 & 1 & 1 & 1 & 1 & 0 & 0 & 1 \\ \hline
+    16 & 1 & 0 & 0 & 0 & 0 & d & d & d & d \\ \hline
+    17 & 1 & 0 & 0 & 0 & 1 & d & d & d & d \\ \hline
+    18 & 1 & 0 & 0 & 1 & 0 & d & d & d & d \\ \hline
+    19 & 1 & 0 & 0 & 1 & 1 & d & d & d & d \\ \hline
+    20 & 1 & 0 & 1 & 0 & 0 & d & d & d & d \\ \hline
+    21 & 1 & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 0 \\ \hline
+    22 & 1 & 0 & 1 & 1 & 0 & 0 & 0 & 0 & 1 \\ \hline
+    23 & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 0 & 1 \\ \hline
+    24 & 1 & 1 & 0 & 0 & 0 & d & d & d & d \\ \hline
+    25 & 1 & 1 & 0 & 0 & 1 & 1 & 0 & 0 & 0 \\ \hline
+    26 & 1 & 1 & 0 & 1 & 0 & 0 & 1 & 0 & 0 \\ \hline
+    27 & 1 & 1 & 0 & 1 & 1 & 0 & 0 & 1 & 0 \\ \hline
+    28 & 1 & 1 & 1 & 0 & 0 & d & d & d & d \\ \hline
+    29 & 1 & 1 & 1 & 0 & 1 & 1 & 1 & 0 & 0 \\ \hline
+    30 & 1 & 1 & 1 & 1 & 0 & 0 & 1 & 0 & 1 \\ \hline
+    31 & 1 & 1 & 1 & 1 & 1 & 0 & 1 & 0 & 0 \\ \hline
+\end{tabular}\end{center}
+
+\section*{Минимизация булевых функций на картах Карно}
+\noindent\begin{minipage}{\textwidth}
+\begin{karnaugh-map}[4][4][2][$b_1$$b_2$][$a_1$$a_2$][$t$]
+    \minterms{15,25,29}
+    \terms{0,1,2,3,16,17,18,19,20,24,28}{d}
+    \implicant{12}{9}[1]
+    \implicant{15}{15}[0]
+\end{karnaugh-map}
+\[c_1 = a_1\,\overline{b_1}\,t \lor a_1\,a_2\,b_1\,b_2\,\overline{t} \quad (S_Q = 10)\] \\ \phantom{0}
+\end{minipage}
+\noindent\begin{minipage}{\textwidth}
+\begin{karnaugh-map}[4][4][2][$b_1$$b_2$][$a_1$$a_2$][$t$]
+    \maxterms{4,5,6,7,8,9,12,13,15,22,23,25,27}
+    \terms{0,1,2,3,16,17,18,19,20,24,28}{d}
+    \implicant{3}{6}[0,1]
+    \implicant{0}{9}[0]
+    \implicant{5}{15}[0]
+    \implicantedge{1}{3}{9}{11}[1]
+\end{karnaugh-map}
+\[c_2 = \left(a_1 \lor \overline{b_1}\right)\,\left(b_1 \lor t\right)\,\left(\overline{a_2} \lor \overline{b_2} \lor t\right)\,\left(a_2 \lor \overline{b_2} \lor \overline{t}\right) \quad (S_Q = 14)\] \\ \phantom{0}
+\end{minipage}
+\noindent\begin{minipage}{\textwidth}
+\begin{karnaugh-map}[4][4][2][$b_1$$b_2$][$a_1$$a_2$][$t$]
+    \minterms{6,7,9,11,13,14,27}
+    \terms{0,1,2,3,16,17,18,19,20,24,28}{d}
+    \implicantedge{3}{3}{11}{11}[0,1]
+    \implicant{3}{6}[0]
+    \implicant{13}{9}[0]
+    \implicant{6}{14}[0]
+\end{karnaugh-map}
+\[c_3 = \overline{a_2}\,b_1\,b_2 \lor \overline{a_1}\,b_1\,\overline{t} \lor a_1\,\overline{b_1}\,b_2\,\overline{t} \lor a_2\,b_1\,\overline{b_2}\,\overline{t} \quad (S_Q = 18)\] \\ \phantom{0}
+\end{minipage}
+\noindent\begin{minipage}{\textwidth}
+\begin{karnaugh-map}[4][4][2][$b_1$$b_2$][$a_1$$a_2$][$t$]
+    \minterms{5,7,13,15,22,23,30}
+    \terms{0,1,2,3,16,17,18,19,20,24,28}{d}
+    \implicantedge{4}{12}{6}{14}[1]
+    \implicant{3}{6}[1]
+    \implicant{5}{15}[0]
+\end{karnaugh-map}
+\[c_4 = a_2\,\overline{b_2}\,t \lor \overline{a_1}\,b_1\,t \lor a_2\,b_2\,\overline{t} \quad (S_Q = 12)\] \\ \phantom{0}
+\end{minipage}
+\section*{Преобразование системы булевых функций}
+\[\begin{matrix}
+    \begin{cases}
+        c_1 = a_1\,\overline{b_1}\,t \lor a_1\,a_2\,b_1\,b_2\,\overline{t} & (S_Q^{c_1} = 10) \\
+        c_2 = \left(a_1 \lor \overline{b_1}\right)\,\left(b_1 \lor t\right)\,\left(\overline{a_2} \lor \overline{b_2} \lor t\right)\,\left(a_2 \lor \overline{b_2} \lor \overline{t}\right) & (S_Q^{c_2} = 14) \\
+        c_3 = \overline{a_2}\,b_1\,b_2 \lor \overline{a_1}\,b_1\,\overline{t} \lor a_1\,\overline{b_1}\,b_2\,\overline{t} \lor a_2\,b_1\,\overline{b_2}\,\overline{t} & (S_Q^{c_3} = 18) \\
+        c_4 = a_2\,\overline{b_2}\,t \lor \overline{a_1}\,b_1\,t \lor a_2\,b_2\,\overline{t} & (S_Q^{c_4} = 12) \\
+    \end{cases} \\ (S_Q = 54)
+\end{matrix}\] \\ \phantom{0}
+\noindent\begin{minipage}{\textwidth}
+Проведем совместную декомпозицию системы. \[\varphi_{0} = a_2\,b_2\,\overline{t}, \quad \overline{\varphi_{0}} = \overline{a_2} \lor \overline{b_2} \lor t\]
+\[\begin{matrix}
+    \begin{cases}
+        \varphi_{0} = a_2\,b_2\,\overline{t} & (S_Q^{\varphi_{0}} = 3) \\
+        c_1 = a_1\,\overline{b_1}\,t \lor \varphi_{0}\,a_1\,b_1 & (S_Q^{c_1} = 8) \\
+        c_2 = \left(a_1 \lor \overline{b_1}\right)\,\left(b_1 \lor t\right)\,\overline{\varphi_{0}}\,\left(a_2 \lor \overline{b_2} \lor \overline{t}\right) & (S_Q^{c_2} = 11) \\
+        c_3 = \overline{a_2}\,b_1\,b_2 \lor \overline{a_1}\,b_1\,\overline{t} \lor a_1\,\overline{b_1}\,b_2\,\overline{t} \lor a_2\,b_1\,\overline{b_2}\,\overline{t} & (S_Q^{c_3} = 18) \\
+        c_4 = a_2\,\overline{b_2}\,t \lor \overline{a_1}\,b_1\,t \lor \varphi_{0} & (S_Q^{c_4} = 9) \\
+    \end{cases} \\ (S_Q = 50)
+\end{matrix}\] \\ \phantom{0}
+\end{minipage}
+\noindent\begin{minipage}{\textwidth}
+Проведем раздельную факторизацию системы.
+\[\begin{matrix}
+    \begin{cases}
+        \varphi_{0} = a_2\,b_2\,\overline{t} & (S_Q^{\varphi_{0}} = 3) \\
+        c_1 = a_1\,\left(\varphi_{0}\,b_1 \lor \overline{b_1}\,t\right) & (S_Q^{c_1} = 8) \\
+        c_2 = \left(a_1 \lor \overline{b_1}\right)\,\left(b_1 \lor t\right)\,\overline{\varphi_{0}}\,\left(a_2 \lor \overline{b_2} \lor \overline{t}\right) & (S_Q^{c_2} = 11) \\
+        c_3 = b_1\,\overline{t}\,\left(\overline{a_1} \lor a_2\,\overline{b_2}\right) \lor \overline{a_2}\,b_1\,b_2 \lor a_1\,\overline{b_1}\,b_2\,\overline{t} & (S_Q^{c_3} = 17) \\
+        c_4 = \varphi_{0} \lor t\,\left(a_2\,\overline{b_2} \lor \overline{a_1}\,b_1\right) & (S_Q^{c_4} = 10) \\
+    \end{cases} \\ (S_Q = 50)
+\end{matrix}\] \\ \phantom{0}
+\end{minipage}
+\noindent\begin{minipage}{\textwidth}
+Проведем совместную декомпозицию системы. \[\varphi_{1} = a_2\,\overline{b_2}\]
+\[\begin{matrix}
+    \begin{cases}
+        \varphi_{1} = a_2\,\overline{b_2} & (S_Q^{\varphi_{1}} = 2) \\
+        \varphi_{0} = a_2\,b_2\,\overline{t} & (S_Q^{\varphi_{0}} = 3) \\
+        c_1 = a_1\,\left(\varphi_{0}\,b_1 \lor \overline{b_1}\,t\right) & (S_Q^{c_1} = 8) \\
+        c_2 = \left(a_1 \lor \overline{b_1}\right)\,\left(b_1 \lor t\right)\,\overline{\varphi_{0}}\,\left(a_2 \lor \overline{b_2} \lor \overline{t}\right) & (S_Q^{c_2} = 11) \\
+        c_3 = b_1\,\overline{t}\,\left(\overline{a_1} \lor \varphi_{1}\right) \lor \overline{a_2}\,b_1\,b_2 \lor a_1\,\overline{b_1}\,b_2\,\overline{t} & (S_Q^{c_3} = 15) \\
+        c_4 = \varphi_{0} \lor t\,\left(\varphi_{1} \lor \overline{a_1}\,b_1\right) & (S_Q^{c_4} = 8) \\
+    \end{cases} \\ (S_Q = 48)
+\end{matrix}\] \\ \phantom{0}
+\end{minipage}
+\clearpage
+\section*{Синтез комбинационной схемы в булемов базисе}
+Будем анализировать схему на следующем наборе аргументов:
+\[a_1 = 1,\:a_2 = 1,\:b_1 = 0,\:b_2 = 1,\:t = 1\]
+Выходы схемы из таблицы истинности:
+\[c_1 = \text{1},\:c_2 = \text{1},\:c_3 = \text{0},\:c_4 = \text{0}\]
+\begin{center}\begin{tikzpicture}[circuit logic IEC]
+\node[and gate,inputs={nn}] at (0,-0.5) (n1) {};
+\node at (-1.5,-0.6666667) (n2) {$\overline{b_2}$};
+\draw (n1.input 2) -- ++(left:2mm) |- (n2.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\node at (-1.5,-0.33333334) (n3) {$a_2$};
+\draw (n1.input 1) -- ++(left:2mm) |- (n3.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\node[and gate,inputs={nnn}] at (0,-2.5) (n4) {};
+\node at (-1.5,-2.8333335) (n5) {$\overline{t}$};
+\draw (n4.input 3) -- ++(left:2mm) |- (n5.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\node at (-1.5,-2.5) (n6) {$b_2$};
+\draw (n4.input 2) -- ++(left:3.5mm) |- (n6.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\node at (-1.5,-2.1666665) (n7) {$a_2$};
+\draw (n4.input 1) -- ++(left:2mm) |- (n7.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\node[and gate,inputs={nn}] at (0,-5.2166667) (n8) {};
+\node[or gate,inputs={nn}] at (-1.5,-5.383333) (n9) {};
+\node[and gate,inputs={nn}] at (-3,-5.9333334) (n10) {};
+\node at (-4.5,-6.1) (n11) {$t$};
+\draw (n10.input 2) -- ++(left:2mm) |- (n11.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\node at (-4.5,-5.7666664) (n12) {$\overline{b_1}$};
+\draw (n10.input 1) -- ++(left:2mm) |- (n12.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\draw (n9.input 2) -- ++(left:2mm) |- (n10.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\node[and gate,inputs={nn}] at (-3,-4.8333335) (n13) {};
+\node at (-4.5,-5) (n14) {$b_1$};
+\draw (n13.input 2) -- ++(left:2mm) |- (n14.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\node at (-4.5,-4.6666665) (n15) {$\varphi_{0}$};
+\draw (n13.input 1) -- ++(left:2mm) |- (n15.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\draw (n9.input 1) -- ++(left:2mm) |- (n13.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\draw (n8.input 2) -- ++(left:2mm) |- (n9.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\node at (-1.5,-4.1166663) (n16) {$a_1$};
+\draw (n8.input 1) -- ++(left:2mm) |- (n16.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\node[and gate,inputs={nnnn}] at (0,-9.2) (n17) {};
+\node[or gate,inputs={nnn}] at (-1.5,-10.466666) (n18) {};
+\node at (-3,-10.799999) (n19) {$\overline{t}$};
+\draw (n18.input 3) -- ++(left:2mm) |- (n19.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\node at (-3,-10.466666) (n20) {$\overline{b_2}$};
+\draw (n18.input 2) -- ++(left:3.5mm) |- (n20.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\node at (-3,-10.133333) (n21) {$a_2$};
+\draw (n18.input 1) -- ++(left:2mm) |- (n21.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\draw (n17.input 4) -- ++(left:2mm) |- (n18.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\node at (-1.5,-9.749999) (n22) {$\overline{\varphi_{0}}$};
+\draw (n17.input 3) -- ++(left:3.5mm) |- (n22.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\node[or gate,inputs={nn}] at (-1.5,-9.033333) (n23) {};
+\node at (-3,-9.2) (n24) {$t$};
+\draw (n23.input 2) -- ++(left:2mm) |- (n24.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\node at (-3,-8.866667) (n25) {$b_1$};
+\draw (n23.input 1) -- ++(left:2mm) |- (n25.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\draw (n17.input 2) -- ++(left:3.5mm) |- (n23.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\node[or gate,inputs={nn}] at (-1.5,-7.9333324) (n26) {};
+\node at (-3,-8.099999) (n27) {$\overline{b_1}$};
+\draw (n26.input 2) -- ++(left:2mm) |- (n27.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\node at (-3,-7.766666) (n28) {$a_1$};
+\draw (n26.input 1) -- ++(left:2mm) |- (n28.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\draw (n17.input 1) -- ++(left:2mm) |- (n26.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\node[or gate,inputs={nnn}] at (0,-14.016666) (n29) {};
+\node[and gate,inputs={nnnn}] at (-1.5,-15.449999) (n30) {};
+\node at (-3,-15.949999) (n31) {$\overline{t}$};
+\draw (n30.input 4) -- ++(left:2mm) |- (n31.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\node at (-3,-15.616666) (n32) {$b_2$};
+\draw (n30.input 3) -- ++(left:3.5mm) |- (n32.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\node at (-3,-15.283333) (n33) {$\overline{b_1}$};
+\draw (n30.input 2) -- ++(left:3.5mm) |- (n33.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\node at (-3,-14.95) (n34) {$a_1$};
+\draw (n30.input 1) -- ++(left:2mm) |- (n34.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\draw (n29.input 3) -- ++(left:2mm) |- (n30.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\node[and gate,inputs={nnn}] at (-1.5,-14.233332) (n35) {};
+\node at (-3,-14.566665) (n36) {$b_2$};
+\draw (n35.input 3) -- ++(left:2mm) |- (n36.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\node at (-3,-14.233332) (n37) {$b_1$};
+\draw (n35.input 2) -- ++(left:3.5mm) |- (n37.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\node at (-3,-13.899999) (n38) {$\overline{a_2}$};
+\draw (n35.input 1) -- ++(left:2mm) |- (n38.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\draw (n29.input 2) -- ++(left:3.5mm) |- (n35.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\node[and gate,inputs={nnn}] at (-1.5,-12.799998) (n39) {};
+\node[or gate,inputs={nn}] at (-3,-13.133331) (n40) {};
+\node at (-4.5,-13.299998) (n41) {$\varphi_{1}$};
+\draw (n40.input 2) -- ++(left:2mm) |- (n41.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\node at (-4.5,-12.966665) (n42) {$\overline{a_1}$};
+\draw (n40.input 1) -- ++(left:2mm) |- (n42.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\draw (n39.input 3) -- ++(left:2mm) |- (n40.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\node at (-3,-12.416664) (n43) {$\overline{t}$};
+\draw (n39.input 2) -- ++(left:3.5mm) |- (n43.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\node at (-3,-12.083331) (n44) {$b_1$};
+\draw (n39.input 1) -- ++(left:2mm) |- (n44.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\draw (n29.input 1) -- ++(left:2mm) |- (n39.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\node[or gate,inputs={nn}] at (0,-18.066666) (n45) {};
+\node[and gate,inputs={nn}] at (-1.5,-18.233332) (n46) {};
+\node[or gate,inputs={nn}] at (-3,-18.4) (n47) {};
+\node[and gate,inputs={nn}] at (-4.5,-18.566666) (n48) {};
+\node at (-6,-18.733332) (n49) {$b_1$};
+\draw (n48.input 2) -- ++(left:2mm) |- (n49.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\node at (-6,-18.399998) (n50) {$\overline{a_1}$};
+\draw (n48.input 1) -- ++(left:2mm) |- (n50.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\draw (n47.input 2) -- ++(left:2mm) |- (n48.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\node at (-4.5,-17.849998) (n51) {$\varphi_{1}$};
+\draw (n47.input 1) -- ++(left:2mm) |- (n51.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\draw (n46.input 2) -- ++(left:2mm) |- (n47.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\node at (-3,-17.516666) (n52) {$t$};
+\draw (n46.input 1) -- ++(left:2mm) |- (n52.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $1$};
+\draw (n45.input 2) -- ++(left:2mm) |- (n46.output) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\node at (-1.5,-17.183332) (n53) {$\varphi_{0}$};
+\draw (n45.input 1) -- ++(left:2mm) |- (n53.east) node[at end, above, xshift=2.0mm, yshift=-2pt]{\scriptsize $0$};
+\draw (n1.output) -- ++(right:15mm) node[midway, above, yshift=-2pt]{\scriptsize $\varphi_{1} = 0$};
+\draw (1.8125,-0.5) -- (1.8125,-1.25);
+\draw (1.8125,-1.25) -- (-7.5,-1.25);
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (c0) at (-7.5,-13.299998) {};
+\draw (-7.5,-13.299998) -- (n41.west);
+\draw (-7.5,-17.849998) -- (n51.west);
+\draw (-7.5,-17.849998) -- (-7.5,-1.25);
+\draw (n4.output) -- ++(right:15mm) node[midway, above, yshift=-2pt]{\scriptsize $\varphi_{0} = 0$};
+\node[not gate] at (2.125,-2.5) (n54) {};
+\draw (n54.output) -- (3.0,-2.5);
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (c0) at (1.0625,-2.5) {};
+\draw (3,-2.5) -- (3,-3.5);
+\draw (3,-3.5) -- (-7.75,-3.5);
+\draw (-7.75,-9.749999) -- (n22.west);
+\draw (-7.75,-9.749999) -- (-7.75,-3.5);
+\draw (1.0625,-2.5) -- (1.0625,-3.25);
+\draw (1.0625,-3.25) -- (-8,-3.25);
+\node[circle, fill=black, inner sep=0pt, minimum size=3pt] (c0) at (-8,-4.6666665) {};
+\draw (-8,-4.6666665) -- (n15.west);
+\draw (-8,-17.183332) -- (n53.west);
+\draw (-8,-17.183332) -- (-8,-3.25);
+\draw (n8.output) -- ++(right:15mm) node[midway, above, yshift=-2pt]{\scriptsize $c_1 = 1$};
+\draw (n17.output) -- ++(right:15mm) node[midway, above, yshift=-2pt]{\scriptsize $c_2 = 1$};
+\draw (n29.output) -- ++(right:15mm) node[midway, above, yshift=-2pt]{\scriptsize $c_3 = 0$};
+\draw (n45.output) -- ++(right:15mm) node[midway, above, yshift=-2pt]{\scriptsize $c_4 = 0$};
+\end{tikzpicture}\end{center}
+\begin{center}Цена схемы: $S_Q = 48$. Задержка схемы: $T = 4\tau$.\end{center}
+
+\end{document}
+

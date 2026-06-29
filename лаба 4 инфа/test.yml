@@ -1,0 +1,12 @@
+# Шаблон для описания сервера
+server_template: &server
+    name: Example Server
+    cpu: 4 cores
+    memory: 8 GB
+# Конфигурация для двух серверов на основе шаблона
+server1:
+    <<: *server
+    ip: 192.168.1.101
+server2:
+    <<: *server
+    ip: 192.168.1.102

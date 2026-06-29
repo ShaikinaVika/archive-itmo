@@ -1,0 +1,39 @@
+group_name: P3116
+date: Вторник
+schedule:
+  - title: Линейная алгебра
+    class_format: Очный
+    type: Лекция
+    campus: Кронверкский пр., д.49, лит.А
+    time:
+        start: 10:00
+        end: 11:30
+    auditory: ауд. 2426
+    teacher: Рванова Алла
+  - title: Линейная алгебра
+    class_format: Очный
+    type: Практика
+    campus: Кронверкский пр., д.49, лит.А
+    time:
+        start: 11:40
+        end: 13:10
+    auditory: ауд. 2202
+    teacher: Ким Станислав Евгеньевич
+  - title: Английский язык В2
+    class_format: Очный
+    type: Практика
+    campus: ул.Ломоносова, д.9, лит. М
+    time:
+        start: 15:20
+        end: 16:50
+    auditory: ауд. 3321
+    teacher: Шидловская Диана Юрьевна
+  - title: Английский язык В2
+    class_format: Очный
+    type: Практика
+    campus: ул.Ломоносова, д.9, лит. М
+    time:
+        start: 17:00
+        end: 18:30
+    auditory: ауд. 3321
+    teacher: Шидловская Диана Юрьевна

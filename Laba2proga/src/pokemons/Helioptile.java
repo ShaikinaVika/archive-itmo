@@ -1,0 +1,14 @@
+package pokemons;
+import attacks.physical.*;
+import attacks.special.*;
+import attacks.status.*;
+import ru.ifmo.se.pokemon.*;
+
+public class Helioptile extends Pokemon {
+    public Helioptile(String name,int level){
+        super(name,level);
+        setType(Type.ELECTRIC, Type.NORMAL);
+        setStats(44,38,33,61,43,70);
+        setMove(new ChargeBeam(), new Swagger(), new RockSlide());
+    }
+}

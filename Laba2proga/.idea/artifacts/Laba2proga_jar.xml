@@ -1,0 +1,9 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="Laba2proga:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/Laba2proga_jar</output-path>
+    <root id="archive" name="Laba2proga.jar">
+      <element id="module-output" name="Laba2proga" />
+      <element id="extracted-dir" path="$USER_HOME$/Laba2proga/Pokemon.jar" path-in-jar="/" />
+    </root>
+  </artifact>
+</component>
